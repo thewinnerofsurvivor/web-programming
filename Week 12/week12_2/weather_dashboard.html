@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 12 homework: a React weather dashboard using the Open-Meteo API, useEffect fetching with abort cleanup, city geocoding, coordinates and browser geolocation.">
+  <title>Weather Dashboard | Week 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+      margin-top: 2.5rem;
+    }
+    @media (max-width: 860px) { .dashboard { grid-template-columns: 1fr; } }
+
+    /* ---- Location form ---- */
+    .location { display: flex; flex-direction: column; gap: 1rem; }
+
+    .tabs { display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 10px; background: var(--surface-2); }
+    .tab {
+      flex: 1;
+      padding: 0.45rem;
+      font: inherit; font-size: 0.85rem; font-weight: 700;
+      color: var(--ink-3);
+      background: transparent;
+      border: 0; border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--bg); color: var(--accent-ink); }
+    .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .row { display: flex; gap: 0.5rem; align-items: flex-end; flex-wrap: wrap; }
+    .row input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .row input::placeholder { color: var(--ink-3); }
+    .row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .row input[aria-invalid="true"] { border-color: var(--danger); }
+
+    .coords .field { flex: 1; min-width: 100px; display: flex; flex-direction: column; gap: 0.2rem; }
+    .coords label { font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
+    .field-error { flex-basis: 100%; margin: 0; font-size: 0.8rem; color: var(--danger); }
+
+    .quick { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .locate { width: 100%; margin-bottom: 0.25rem; }
+    .chip {
+      padding: 0.25rem 0.7rem;
+      font: inherit; font-size: 0.8rem;
+      color: var(--ink-2);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .form-msg { margin: 0; font-size: 0.85rem; }
+    .form-msg.info { color: var(--ink-2); }
+    .form-msg.error { color: var(--danger); }
+
+    /* ---- Status messages ---- */
+    .weather-area { display: flex; flex-direction: column; gap: 1rem; }
+
+    .state {
+      margin: 0;
+      padding: 0.9rem 1.2rem;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+    .state.loading { display: flex; align-items: center; gap: 0.6rem; color: var(--warm); border-color: var(--warm); }
+    .state.error {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      color: var(--danger); border: 1px solid var(--danger); background: rgba(248,113,113,.08);
+    }
+    .state.error p { margin: 0; }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+
+    /* ---- Current weather card ---- */
+    .weather-card {
+      padding: 1.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(400px 200px at 100% 0%, rgba(45,212,191,.16), transparent 70%),
+        var(--surface);
+      box-shadow: var(--shadow);
+      transition: opacity 0.2s;
+    }
+    .weather-card.updating { opacity: 0.55; }
+
+    .wc-top { display: flex; justify-content: space-between; gap: 1rem; }
+    .wc-place { font-size: 1.25rem; }
+    .wc-coords { margin: 0.15rem 0 0; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+    .wc-icon { font-size: 3.25rem; line-height: 1; }
+
+    .wc-temp {
+      margin: 1rem 0 0;
+      font-size: clamp(3.25rem, 9vw, 4.75rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .wc-temp span { font-size: 0.4em; font-weight: 700; margin-left: 0.15em; vertical-align: 0.9em; color: var(--ink-2); }
+    .wc-desc { margin: 0.35rem 0 0; font-size: 1.15rem; font-weight: 700; color: var(--accent-ink); }
+
+    .wc-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 1.5rem 0 0;
+    }
+    .wc-stats div { padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(0,0,0,.12); }
+    .wc-stats dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+    .wc-stats dd { margin: 0; font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* ---- Forecast ---- */
+    .forecast h2 { margin-bottom: 0.75rem; }
+    .days {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.6rem;
+      margin: 0; padding: 0; list-style: none;
+    }
+    .day {
+      display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+      padding: 0.8rem 0.4rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      text-align: center;
+    }
+    .day p { margin: 0; }
+    .day-name { font-size: 0.8rem; font-weight: 700; color: var(--ink-2); }
+    .day-icon { font-size: 1.6rem; }
+    .day-temps { font-variant-numeric: tabular-nums; }
+    .day-temps span { color: var(--ink-3); }
+
+    @media (max-width: 520px) {
+      .wc-stats { grid-template-columns: 1fr; }
+      .days { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+    }
+
+    .credit { margin-top: 2rem; font-size: 0.8rem; color: var(--ink-3); }
+    .credit a { color: var(--accent-ink); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 12 &middot; Friday &middot; Homework</p>
+      <h1>Weather Dashboard</h1>
+      <p class="lead">
+        Pick a place by city name, by latitude and longitude, or with your browser's location.
+        A <code>useEffect</code> keyed on <code>[latitude, longitude]</code> fetches the
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer"><code>Open-Meteo</code></a> forecast,
+        shows a loading state, handles network, bad-coordinate and rate-limit errors, and aborts the
+        old request if you switch location mid-flight.
+      </p>
+      <ul class="tree" aria-label="Component tree">
+        <li class="parent">WeatherDashboard (state: location, weather)</li>
+        <li>LocationForm</li>
+        <li>WeatherCard</li>
+        <li>ForecastList</li>
+      </ul>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+
+    <p class="credit">
+      Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0).
+    </p>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Data first, then children before the parents that use them -->
+  <script src="data/weather.js"></script>
+  <script type="text/babel" src="components/weather/LocationForm.jsx"></script>
+  <script type="text/babel" src="components/weather/WeatherCard.jsx"></script>
+  <script type="text/babel" src="components/weather/ForecastList.jsx"></script>
+  <script type="text/babel" src="components/weather/WeatherDashboard.jsx"></script>
+  <script type="text/babel" src="components/weather/WeatherApp.jsx"></script>
+</body>
+</html>

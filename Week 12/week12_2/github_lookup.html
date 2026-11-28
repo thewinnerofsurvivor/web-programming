@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 12 code challenge: a React GitHub user lookup with useEffect, a 500 ms debounce, loading and error states, and AbortController cleanup.">
+  <title>GitHub User Lookup | Week 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .lookup { max-width: 620px; margin-top: 2.5rem; }
+
+    .search { display: flex; gap: 0.5rem; padding: 0.6rem; }
+    .search input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.6rem 0.85rem;
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .examples { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--ink-3); }
+    .chip {
+      margin: 0 0.25rem 0.25rem 0;
+      padding: 0.2rem 0.65rem;
+      font: inherit;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .result { margin-top: 1.25rem; min-height: 180px; }
+
+    .state {
+      margin: 0;
+      padding: 1rem 1.25rem;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      color: var(--ink-2);
+    }
+    .state.loading { display: flex; align-items: center; gap: 0.6rem; border-color: var(--warm); color: var(--warm); }
+    .state.error { border-style: solid; border-color: var(--danger); color: var(--danger); background: rgba(248,113,113,.08); }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+
+    .hint { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--ink-3); }
+
+    .user-card {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .avatar { flex: none; width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--accent); }
+    .user-info { min-width: 0; }
+    .user-info h2 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
+    .login { margin: 0.1rem 0 0.6rem; font-family: var(--mono); font-size: 0.85rem; color: var(--accent-ink); }
+    .bio { margin: 0 0 1rem; color: var(--ink-2); }
+
+    .user-stats { display: flex; gap: 1.5rem; margin: 0 0 1rem; }
+    .user-stats dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+    .user-stats dd { margin: 0; font-size: 1.3rem; font-weight: 800; }
+
+    .profile-link { display: inline-block; font-size: 0.85rem; padding: 0.45rem 0.9rem; }
+
+    @media (max-width: 480px) {
+      .user-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 12 &middot; Friday &middot; Code Challenge</p>
+      <h1>GitHub User Lookup</h1>
+      <p class="lead">
+        Two effects work together. The first waits until you stop typing for 500 ms; the second
+        fetches <code>api.github.com/users/{username}</code> and shows loading, error and profile
+        states. Each effect's cleanup cancels what the previous run started: <code>clearTimeout</code>
+        for the debounce, <code>controller.abort()</code> for the request.
+      </p>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" src="components/UserCard.jsx"></script>
+  <script type="text/babel" src="components/GitHubUserLookup.jsx"></script>
+</body>
+</html>
