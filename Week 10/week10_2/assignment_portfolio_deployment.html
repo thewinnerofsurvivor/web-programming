@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How I deployed my portfolio to GitHub Pages and improved its accessibility to a Lighthouse score of 100.">
+  <title>Accessible Portfolio Deployment | Week 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    /* ---- Design tokens (match index.html) ---- */
+    :root {
+      color-scheme: dark;
+      --bg:          #0d1b1e;
+      --surface:     rgba(18, 37, 42, 0.82);
+      --surface-2:   #183036;
+      --ink:         #eef6f4;
+      --ink-2:       #b4c8c4;
+      --ink-3:       #7f9893;
+      --line:        #22393e;
+      --accent:      #2dd4bf;
+      --accent-ink:  #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --warm:        #fb923c;
+      --warm-soft:   rgba(251, 146, 60, 0.12);
+      --shadow:      0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+      --shadow-lg:   0 2px 4px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.4);
+      --radius:      14px;
+      --mono:        "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      background:
+        radial-gradient(600px 300px at 85% 10%, rgba(20,184,166,.25), transparent 70%),
+        radial-gradient(500px 260px at 10% 90%, rgba(234,88,12,.18), transparent 70%);
+    }
+
+    body::after {
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    main { padding-bottom: 5rem; }
+
+    /* ---- Back link ---- */
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 2rem;
+      color: var(--ink-3);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .back:hover { color: var(--accent); }
+
+    /* ---- Hero ---- */
+    .hero { padding: 2.25rem 0 0; }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin: 0 0 0.6rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .hero .lead {
+      margin: 0;
+      max-width: 76ch;
+      font-size: 1.05rem;
+      color: var(--ink-2);
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.925rem;
+      font-weight: 600;
+      transition: transform 0.15s, background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary { background-color: #14b8a6; color: #04201d; }
+    .btn-primary:hover { background-color: var(--accent); }
+
+    .btn-ghost { border: 1px solid rgba(255,255,255,.18); color: var(--ink); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.4); }
+
+    /* ---- Lighthouse scores ---- */
+    .scores {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 2rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .score {
+      padding: 1.1rem 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .score.is-key { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+
+    .score-value {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--accent-ink);
+    }
+
+    .score-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    /* ---- Screenshot ---- */
+    .screenshot-wrap {
+      margin: 1rem 0 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 44px;
+      padding: 0 1rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .browser-bar i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .browser-bar i:nth-child(1) { background: #ff5f57; }
+    .browser-bar i:nth-child(2) { background: #febc2e; }
+    .browser-bar i:nth-child(3) { background: #28c840; }
+
+    .screenshot-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #202124;
+    }
+
+    .screenshot-wrap figcaption {
+      padding: 0.85rem 1.1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.85rem;
+      color: var(--ink-2);
+    }
+
+    /* ---- Section ---- */
+    .section { padding: 3rem 0 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head .sub {
+      color: var(--ink-3);
+      font-size: 0.85rem;
+    }
+
+    /* ---- Checklist entries ---- */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .log-entry {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2.5rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .log-entry:last-child { border-bottom: none; }
+
+    .log-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-top: 0.15rem;
+    }
+
+    .log-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+    }
+
+    .log-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      width: fit-content;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tag-accent { background-color: var(--accent-soft); color: var(--accent-ink); }
+    .tag-warm   { background-color: var(--warm-soft);   color: var(--warm); }
+
+    .log-body h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .log-body p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .log-body p + p { margin-top: 0.75rem; }
+
+    .log-body ul {
+      margin: 0.75rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .log-body li::marker { color: var(--accent); }
+
+    code {
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      background: var(--surface-2);
+      font-family: var(--mono);
+      font-size: 0.82em;
+      color: var(--accent-ink);
+    }
+
+    pre {
+      margin: 1rem 0 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(6, 15, 17, 0.75);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+
+    pre code { padding: 0; background: none; font-size: inherit; color: inherit; }
+
+    pre .c { color: var(--ink-3); }      /* comment */
+    pre .k { color: var(--accent-ink); } /* key part */
+    pre .w { color: var(--warm); }       /* removed / before */
+
+    /* Contrast before/after table */
+    .contrast {
+      width: 100%;
+      margin-top: 1rem;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .contrast th,
+    .contrast td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .contrast th {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+    }
+
+    .contrast td { color: var(--ink-2); }
+
+    .swatch {
+      display: inline-block;
+      width: 0.8rem;
+      height: 0.8rem;
+      margin-right: 0.4rem;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 3px;
+      vertical-align: -0.1rem;
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    /* ---- Commit log ---- */
+    .commit-log {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .commit-entry {
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .commit-entry:last-child { border-bottom: none; }
+
+    .commit-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .commit-idx {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+    }
+
+    .commit-hash {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent-ink);
+      letter-spacing: 0.04em;
+    }
+
+    .commit-message {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .commit-note {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.875rem;
+      color: var(--ink-2);
+    }
+
+    .commit-link {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+
+    .commit-link:hover { color: var(--accent); }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 760px) {
+      .scores { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 700px) {
+      .log-entry {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .log-meta { flex-direction: row; align-items: center; }
+
+      .commit-entry {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .commit-link { align-self: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <div class="container">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="kicker">Week 10 &middot; Friday &middot; Deployment Homework</p>
+        <h1 id="page-title">Deploying an accessible portfolio</h1>
+        <p class="lead">
+          I deployed my portfolio to GitHub Pages and then worked through the homework checklist,
+          one commit at a time: semantic landmarks, a responsive mobile layout, accessible JavaScript
+          interactions, meaningful alt text and colour contrast that passes WCAG&nbsp;AA. The live site
+          now scores 100 for Accessibility in Lighthouse.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://thewinnerofsurvivor.github.io/portfolio/" target="_blank" rel="noreferrer">View live site</a>
+          <a class="btn btn-ghost" href="https://github.com/thewinnerofsurvivor/portfolio/commits/main" target="_blank" rel="noreferrer">View commit history</a>
+        </div>
+      </section>
+
+      <!-- Lighthouse result -->
+      <ul class="scores" aria-label="Lighthouse scores for the deployed site">
+        <li class="score"><span class="score-value">100</span><span class="score-label">Performance</span></li>
+        <li class="score is-key"><span class="score-value">100</span><span class="score-label">Accessibility</span></li>
+        <li class="score"><span class="score-value">96</span><span class="score-label">Best Practices</span></li>
+        <li class="score"><span class="score-value">100</span><span class="score-label">SEO</span></li>
+      </ul>
+
+      <figure class="screenshot-wrap">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="images/lighthouse-scores.png" width="852" height="340"
+             alt="Lighthouse report for thewinnerofsurvivor.github.io/portfolio showing Performance 100, Accessibility 100, Best Practices 96 and SEO 100">
+        <figcaption>Lighthouse report run on the live GitHub Pages URL, 28 November 2026.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Homework checklist -->
+    <div class="container">
+      <section class="section" aria-labelledby="checklist-title">
+        <div class="section-head">
+          <h2 id="checklist-title">Homework checklist</h2>
+          <span class="sub">All six requirements met</span>
+        </div>
+
+        <ol class="log-list">
+
+          <!-- 1. Semantic HTML -->
+          <li class="log-entry">
+            <div class="log-meta">
+              <span class="log-num">01 / 06</span>
+              <span class="log-tag tag-accent">&#10003; Done</span>
+            </div>
+            <div class="log-body">
+              <h3>Semantic HTML</h3>
+              <p>
+                The page is built from landmarks instead of generic <code>&lt;div&gt;</code>s: a
+                <code>&lt;header&gt;</code> holding the primary <code>&lt;nav&gt;</code>, a single
+                <code>&lt;main&gt;</code> with one <code>&lt;section&gt;</code> per part of the site,
+                and a <code>&lt;footer&gt;</code>. Each section is now named by its heading through
+                <code>aria-labelledby</code>, so screen-reader users can jump straight to
+                &ldquo;Selected work&rdquo; or &ldquo;Contact&rdquo;.
+              </p>
+              <ul>
+                <li>The typed tagline was an <code>&lt;h2&gt;</code> but isn't a heading, so it became a <code>&lt;p&gt;</code> and the heading outline now reads cleanly.</li>
+                <li>The footer links were wrapped in their own <code>&lt;nav aria-label="Footer"&gt;</code> so they're distinct from the primary menu.</li>
+              </ul>
+<pre><code><span class="k">&lt;section</span> id="projects" <span class="k">aria-labelledby="projects-title"</span>&gt;
+  &lt;h2 <span class="k">id="projects-title"</span>&gt;Selected work&lt;/h2&gt;
+<span class="k">&lt;/section&gt;</span>
+
+<span class="k">&lt;footer&gt;</span>
+  <span class="k">&lt;nav aria-label="Footer"&gt;</span> &hellip; <span class="k">&lt;/nav&gt;</span>
+<span class="k">&lt;/footer&gt;</span></code></pre>
+            </div>
+          </li>
+
+          <!-- 2. Responsive CSS -->
+          <li class="log-entry">
+            <div class="log-meta">
+              <span class="log-num">02 / 06</span>
+              <span class="log-tag tag-accent">&#10003; Done</span>
+            </div>
+            <div class="log-body">
+              <h3>Responsive CSS</h3>
+              <p>
+                The layout steps down through three breakpoints. Project cards stack into a single
+                column, the contact form rows collapse, and below 760&nbsp;px the navigation turns into a
+                hamburger menu that scrolls on its own if the screen is short.
+              </p>
+              <ul>
+                <li>Theme and menu buttons grow to 44&nbsp;&times;&nbsp;44&nbsp;px, a comfortable touch target.</li>
+                <li>Form fields use a 16&nbsp;px font on mobile so iOS Safari doesn't zoom in when one is focused.</li>
+                <li>Space is reserved for the typed tagline at 480&nbsp;px so content below doesn't jump as it wraps.</li>
+                <li>Without JavaScript the menu links show inline, so navigation still works.</li>
+              </ul>
+<pre><code><span class="k">@media (max-width: 760px)</span> {
+  .icon-btn { width: 44px; height: 44px; }   <span class="c">/* touch target */</span>
+  .field input, .field textarea { font-size: 1rem; }  <span class="c">/* no iOS zoom */</span>
+}
+<span class="k">@media (max-width: 480px)</span> {
+  .hero__role { min-height: 3.2em; }  <span class="c">/* no layout jump */</span>
+}</code></pre>
+            </div>
+          </li>
+
+          <!-- 3. JS interactions -->
+          <li class="log-entry">
+            <div class="log-meta">
+              <span class="log-num">03 / 06</span>
+              <span class="log-tag tag-accent">&#10003; Done</span>
+            </div>
+            <div class="log-body">
+              <h3>Dark / light mode &amp; smooth scroll</h3>
+              <p>
+                The dark-mode toggle remembers the visitor's choice in <code>localStorage</code> and
+                otherwise follows the operating system setting, including live changes. It now uses
+                <code>aria-pressed</code>, so a screen reader announces whether dark mode is on or off
+                instead of just &ldquo;button&rdquo;. The theme is applied in <code>&lt;head&gt;</code>
+                before first paint, so there is no flash of the wrong colours, and the mobile browser bar
+                is tinted to match.
+              </p>
+              <p>
+                Navigation links scroll smoothly to each section, with <code>scroll-padding-top</code>
+                so headings aren't hidden under the fixed header. Visitors who ask for reduced motion
+                get instant jumps instead.
+              </p>
+<pre><code>const applyTheme = (theme) =&gt; {
+  root.dataset.theme = theme;
+  themeToggle.setAttribute(<span class="k">"aria-pressed"</span>, String(theme === "dark"));
+};
+
+<span class="c">/* styles.css */</span>
+html { <span class="k">scroll-behavior: smooth</span>; scroll-padding-top: var(--nav-h); }
+<span class="k">@media (prefers-reduced-motion: reduce)</span> { html { scroll-behavior: auto; } }</code></pre>
+            </div>
+          </li>
+
+          <!-- 4. Lighthouse -->
+          <li class="log-entry">
+            <div class="log-meta">
+              <span class="log-num">04 / 06</span>
+              <span class="log-tag tag-accent">&#10003; Done</span>
+            </div>
+            <div class="log-body">
+              <h3>Lighthouse Accessibility score of 100</h3>
+              <p>
+                The target was 90 or above; the deployed site scores <strong>100</strong> for
+                Accessibility, as shown in the screenshot at the top of this page. While working through
+                the report I also fixed the performance warnings. Web fonts were render-blocking and
+                created a chain of network requests, so I removed them in favour of the system font
+                stack and switched to minified CSS and JavaScript. Performance and SEO are also 100.
+              </p>
+            </div>
+          </li>
+
+          <!-- 5. Alt text -->
+          <li class="log-entry">
+            <div class="log-meta">
+              <span class="log-num">05 / 06</span>
+              <span class="log-tag tag-accent">&#10003; Done</span>
+            </div>
+            <div class="log-body">
+              <h3>Meaningful alt text on every image</h3>
+              <p>
+                Every image describes what it shows rather than what it is. The Stock Screener
+                placeholder used to say &ldquo;placeholder image&rdquo;; it now describes the chart, AI
+                insights panel and stock table it illustrates. Each of the four new Meod Farms
+                screenshots in the project carousel describes its page. Purely decorative SVG icons are
+                hidden with <code>aria-hidden="true"</code> so they aren't read out.
+              </p>
+<pre><code><span class="c">&lt;!-- Before --&gt;</span>
+alt=<span class="w">"Stock Screener web application (placeholder image)"</span>
+
+<span class="c">&lt;!-- After --&gt;</span>
+alt=<span class="k">"Illustrated preview of the Stock Screener app: a rising price chart,
+     an AI insights panel and a table of screened stocks. Real screenshot coming soon."</span>
+
+alt=<span class="k">"Checkout page with a shipping information form beside the cart,
+     which flags items with insufficient stock"</span></code></pre>
+            </div>
+          </li>
+
+          <!-- 6. Contrast -->
+          <li class="log-entry">
+            <div class="log-meta">
+              <span class="log-num">06 / 06</span>
+              <span class="log-tag tag-accent">&#10003; Done</span>
+            </div>
+            <div class="log-body">
+              <h3>Colour contrast passes WCAG AA</h3>
+              <p>
+                Several light-theme colours were too pale to read against a white background. I darkened
+                them to reach at least 4.5:1 for text, and added a stronger border colour so form fields
+                and carousel dots meet the 3:1 minimum for controls. The scrolled navigation bar is now
+                92% opaque, so its links stay readable over whatever scrolls underneath.
+              </p>
+              <div class="table-scroll">
+                <table class="contrast">
+                  <thead>
+                    <tr><th scope="col">Element</th><th scope="col">Before</th><th scope="col">After</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Secondary accent text</td>
+                      <td><span class="swatch" style="background:#06b6d4" aria-hidden="true"></span><code>#06b6d4</code></td>
+                      <td><span class="swatch" style="background:#0e7490" aria-hidden="true"></span><code>#0e7490</code></td>
+                    </tr>
+                    <tr>
+                      <td>Form error message</td>
+                      <td><span class="swatch" style="background:#ef4444" aria-hidden="true"></span><code>#ef4444</code></td>
+                      <td><span class="swatch" style="background:#b91c1c" aria-hidden="true"></span><code>#b91c1c</code></td>
+                    </tr>
+                    <tr>
+                      <td>Form success message</td>
+                      <td><span class="swatch" style="background:#16a34a" aria-hidden="true"></span><code>#16a34a</code></td>
+                      <td><span class="swatch" style="background:#15803d" aria-hidden="true"></span><code>#15803d</code></td>
+                    </tr>
+                    <tr>
+                      <td>Input borders, carousel dots</td>
+                      <td><span class="swatch" style="background:#e3e7ef" aria-hidden="true"></span><code>#e3e7ef</code></td>
+                      <td><span class="swatch" style="background:#838c9f" aria-hidden="true"></span><code>#838c9f</code></td>
+                    </tr>
+                    <tr>
+                      <td>Placeholder text</td>
+                      <td>70% opacity</td>
+                      <td>Full opacity</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+      </section>
+    </div>
+
+    <!-- Git commit log -->
+    <div class="container">
+      <section class="section" aria-labelledby="commits-title">
+        <div class="section-head">
+          <h2 id="commits-title">Commits behind the fixes</h2>
+          <span class="sub">Each fix pushed separately to GitHub Pages</span>
+        </div>
+
+        <ol class="commit-log">
+
+          <li class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">01 / 08</span>
+              <span class="commit-hash">6a13ff4</span>
+            </div>
+            <div>
+              <span class="commit-message">Fix: Render-Blocking Requests</span>
+              <span class="commit-note">Loaded the web-font stylesheet without blocking the first paint.</span>
+            </div>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/6a13ff4501bc5806c753dbd2a6976bcce24041ad" target="_blank" rel="noreferrer">View commit &#8594;</a>
+          </li>
+
+          <li class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">02 / 08</span>
+              <span class="commit-hash">b6bd7c8</span>
+            </div>
+            <div>
+              <span class="commit-message">Fix: Minimise CSS and JS</span>
+              <span class="commit-note">Served minified stylesheet and script files.</span>
+            </div>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/b6bd7c8d22aae0c754212c048bc5472c24b2527c" target="_blank" rel="noreferrer">View commit &#8594;</a>
+          </li>
+
+          <li class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">03 / 08</span>
+              <span class="commit-hash">fc15f24</span>
+            </div>
+            <div>
+              <span class="commit-message">Fix: Improved Contrast Ratio</span>
+              <span class="commit-note">Darkened accent, error and success colours to pass AA.</span>
+            </div>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/fc15f24bcac78dd92bc1fd74b6f465a07ee78f5e" target="_blank" rel="noreferrer">View commit &#8594;</a>
+          </li>
+
+          <li class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">04 / 08</span>
+              <span class="commit-hash">732d12e</span>
+            </div>
+            <div>
+              <span class="commit-message">Fix: Network Dependency Tree</span>
+              <span class="commit-note">Removed external font requests from the critical path.</span>
+            </div>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/732d12e4c53741dcb55d5db8fe410afdfc693193" target="_blank" rel="noreferrer">View commit &#8594;</a>
+          </li>
+
+          <li class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">05 / 08</span>
+              <span class="commit-hash">b3a9ff8</span>
+            </div>
+            <div>
+              <span class="commit-message">Fix: Included aria-labelled-by</span>
+              <span class="commit-note">Named each section landmark, fixed the heading outline and added a footer nav.</span>
+            </div>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/b3a9ff8697f4d7669d67976b19f59312d3018a96" target="_blank" rel="noreferrer">View commit &#8594;</a>
+          </li>
+
+          <li class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">06 / 08</span>
+              <span class="commit-hash">f2316df</span>
+            </div>
+            <div>
+              <span class="commit-message">Responsive Mobile Design</span>
+              <span class="commit-note">Added touch-sized buttons, a scrollable mobile menu and a 480&nbsp;px breakpoint.</span>
+            </div>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/f2316dfeb3cdefc1cf194469458808af021c58d1" target="_blank" rel="noreferrer">View commit &#8594;</a>
+          </li>
+
+          <li class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">07 / 08</span>
+              <span class="commit-hash">1fc8f4d</span>
+            </div>
+            <div>
+              <span class="commit-message">Included Images for Project</span>
+              <span class="commit-note">Added a Meod Farms screenshot carousel with descriptive alt text.</span>
+            </div>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/1fc8f4d335c1d1b762754a88ba3cb8ee58311043" target="_blank" rel="noreferrer">View commit &#8594;</a>
+          </li>
+
+          <li class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">08 / 08</span>
+              <span class="commit-hash">59f9a84</span>
+            </div>
+            <div>
+              <span class="commit-message">Improved Accessibility</span>
+              <span class="commit-note">Added aria-pressed to the theme toggle, 3:1 control borders and better alt text.</span>
+            </div>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/59f9a84df0b44164c1715d8da15ac39b46bddbe5" target="_blank" rel="noreferrer">View commit &#8594;</a>
+          </li>
+
+        </ol>
+      </section>
+    </div>
+
+  </main>
+</body>
+</html>
