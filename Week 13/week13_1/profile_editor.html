@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 13 homework: a React student profile editor with controlled fields, validation, a live bio counter, a photo upload read through useRef and a profile preview card.">
+  <title>Student Profile Editor | Week 13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/forms.css">
+  <style>
+    .container { max-width: 1140px; }
+
+    .editor-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 1.75rem;
+      align-items: start;
+      margin-top: 2.5rem;
+    }
+    @media (max-width: 900px) { .editor-layout { grid-template-columns: 1fr; } }
+
+    .editor h2, .preview-heading { margin: 0 0 0.25rem; font-size: 1.15rem; }
+    .form-note { display: block; margin-bottom: 1.25rem; }
+
+    /* Bio counter */
+    .bio-counter { margin: 0; align-self: flex-end; font-family: var(--mono); font-size: 0.8rem; }
+    .bio-counter.ok { color: var(--ink-3); }
+    .bio-counter.near { color: var(--warm); }
+    .bio-counter.over { color: var(--danger); font-weight: 700; }
+
+    /* Photo */
+    .photo-row { display: flex; align-items: center; gap: 1rem; }
+    .photo-thumb {
+      flex: none;
+      width: 72px; height: 72px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      overflow: hidden;
+      font-size: 1.5rem;
+    }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; min-width: 0; }
+    .photo-controls input[type="file"] { max-width: 100%; font: inherit; font-size: 0.85rem; color: var(--ink-2); }
+    .photo-controls input[type="file"]::file-selector-button {
+      margin-right: 0.75rem;
+      padding: 0.45rem 0.85rem;
+      font: inherit; font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .photo-controls input[type="file"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+    .photo-controls input[aria-invalid="true"]::file-selector-button { border-color: var(--danger); }
+
+    .link-btn {
+      padding: 0; font: inherit; font-size: 0.85rem;
+      color: var(--accent-ink); background: none; border: 0;
+      text-decoration: underline; cursor: pointer;
+    }
+    .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+    /* Skills tags */
+    .tags-box {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+      padding: 0.45rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .tags-box:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+    .tags:empty { display: none; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.2rem 0.3rem 0.2rem 0.6rem;
+      font-family: var(--mono); font-size: 0.8rem;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border-radius: 999px;
+    }
+    .tag button {
+      width: 20px; height: 20px;
+      display: grid; place-items: center;
+      padding: 0;
+      font-size: 0.95rem; line-height: 1;
+      color: inherit; background: transparent;
+      border: 0; border-radius: 50%;
+      cursor: pointer;
+    }
+    .tag button:hover { background: rgba(45,212,191,.25); }
+    .tag button:focus-visible { outline: 2px solid var(--accent); }
+    .field .tag-input {
+      flex: 1; min-width: 140px; width: auto;
+      padding: 0.3rem 0.4rem;
+      background: transparent; border: 0;
+    }
+    .field .tag-input:focus-visible { outline: none; }
+    .skills-note { margin: 0; min-height: 1.2em; }
+
+    /* Preview column */
+    .preview-col { position: sticky; top: 1.25rem; }
+    .preview-heading { margin-bottom: 0.75rem; }
+    .preview-empty {
+      margin: 0;
+      padding: 1.5rem;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      color: var(--ink-3);
+    }
+
+    .preview-card {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(360px 180px at 100% 0%, rgba(45,212,191,.16), transparent 70%),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .preview-top { display: flex; gap: 1rem; align-items: center; }
+    .avatar {
+      flex: none;
+      width: 76px; height: 76px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: #1e4d6b;
+      font-weight: 800; font-size: 1.4rem;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-card h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .preview-card p { margin: 0; }
+    .preview-meta { font-size: 0.88rem; color: var(--ink-2); }
+    .preview-major { font-weight: 700; color: var(--accent-ink); }
+    .preview-bio { margin-top: 1rem !important; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .preview-count { margin-top: 0.4rem !important; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-3); }
+    .preview-skills {
+      display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem;
+      margin: 1rem 0 0; padding: 0; list-style: none;
+      font-family: var(--mono); font-size: 0.85rem; font-weight: 700;
+      color: var(--accent-ink);
+    }
+    .saved-at { display: block; margin-top: 0.6rem; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 13 &middot; Monday &middot; Homework</p>
+      <h1>Student Profile Editor</h1>
+      <p class="lead">
+        Every text field, the major dropdown and the year radios are <strong>controlled</strong> by one form
+        object and one <code>handleChange</code>. The photo is the exception: a file input cannot be
+        controlled, so it is read through <code>useRef</code>. Validation returns an errors object; the
+        bio counter updates on every keystroke; saving shows a <em>Profile Preview</em> card.
+      </p>
+      <ul class="tree" aria-label="Component tree">
+        <li class="parent">ProfileEditor (state: form, photo, skills, touched, status)</li>
+        <li>Field</li>
+        <li>PhotoInput (useRef)</li>
+        <li>SkillsInput</li>
+        <li>ProfilePreview</li>
+      </ul>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" src="components/shared/Field.jsx"></script>
+  <script type="text/babel" src="components/profile/validateProfile.jsx"></script>
+  <script type="text/babel" src="components/profile/PhotoInput.jsx"></script>
+  <script type="text/babel" src="components/profile/SkillsInput.jsx"></script>
+  <script type="text/babel" src="components/profile/ProfilePreview.jsx"></script>
+  <script type="text/babel" src="components/profile/ProfileEditor.jsx"></script>
+  <script type="text/babel" src="components/profile/ProfileApp.jsx"></script>
+</body>
+</html>

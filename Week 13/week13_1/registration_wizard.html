@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 13 code challenge: a three-step React registration wizard with controlled inputs, one change handler, per-step validation and an accessible review step.">
+  <title>Multi-Step Registration | Week 13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/forms.css">
+  <style>
+    .steps { margin-bottom: 1.25rem; }
+    .steps-label { margin: 0 0 0.5rem; font-weight: 800; }
+    .steps-label span { font-weight: 500; color: var(--ink-3); }
+    .steps-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+    .steps-bar li { height: 6px; border-radius: 999px; background: var(--surface-2); transition: background 0.2s; }
+    .steps-bar li.done { background: var(--accent); }
+
+    .step-title { margin: 0 0 1.1rem; font-size: 1.2rem; }
+    .step-title:focus { outline: none; }
+    .step-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+    .review {
+      margin-top: 0.5rem;
+      padding: 1rem 1.1rem;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+    }
+    .review h3 { margin: 0 0 0.75rem; font-size: 1rem; }
+    .review dl { margin: 0; display: grid; gap: 0.35rem; }
+    .review dl div { display: grid; grid-template-columns: 110px 1fr; gap: 0.5rem; }
+    .review dt { color: var(--ink-3); font-size: 0.88rem; }
+    .review dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+    .review-edit { margin: 0.9rem 0 0; font-size: 0.85rem; color: var(--ink-3); }
+
+    .link-btn {
+      padding: 0;
+      font: inherit;
+      color: var(--accent-ink);
+      background: none;
+      border: 0;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+    .next-hint { display: block; margin-top: 0.75rem; text-align: right; }
+
+    .done h2 { margin: 0 0 0.75rem; font-size: 1.5rem; }
+    .done h2:focus { outline: none; }
+    .done p { color: var(--ink-2); }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 13 &middot; Monday &middot; Code Challenge</p>
+      <h1>Multi-Step Registration</h1>
+      <p class="lead">
+        A three-step wizard. All steps share <strong>one</strong> form object and <strong>one</strong>
+        <code>handleChange</code> (using <code>[e.target.name]</code>), so <em>Previous</em> keeps
+        everything you typed. Each step is checked by <code>validateStep()</code>, which returns an errors
+        object; <em>Next</em> stays disabled until that object is empty. The final submit runs
+        <code>console.log(fullFormObject)</code>.
+      </p>
+      <ul class="tree" aria-label="Component tree">
+        <li class="parent">RegistrationWizard (state: step, form, touched)</li>
+        <li>StepIndicator</li>
+        <li>StepPersonal</li>
+        <li>StepAccount</li>
+        <li>StepPreferences</li>
+        <li>Field</li>
+      </ul>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" src="components/shared/Field.jsx"></script>
+  <script type="text/babel" src="components/wizard/validateStep.jsx"></script>
+  <script type="text/babel" src="components/wizard/StepIndicator.jsx"></script>
+  <script type="text/babel" src="components/wizard/StepPersonal.jsx"></script>
+  <script type="text/babel" src="components/wizard/StepAccount.jsx"></script>
+  <script type="text/babel" src="components/wizard/StepPreferences.jsx"></script>
+  <script type="text/babel" src="components/wizard/RegistrationWizard.jsx"></script>
+  <script type="text/babel" src="components/wizard/WizardApp.jsx"></script>
+</body>
+</html>

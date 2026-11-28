@@ -1,0 +1,86 @@
+/* Shared form styles for the Week 13 pages */
+.form-card { max-width: 560px; margin-top: 2.5rem; }
+
+.field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1.1rem; }
+
+.field-label { font-weight: 700; font-size: 0.92rem; }
+.req { color: var(--warm); margin-left: 0.15rem; }
+.field-hint { font-size: 0.8rem; color: var(--ink-3); }
+
+.input,
+.field input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.field textarea { resize: vertical; min-height: 6rem; }
+.field select { appearance: auto; }
+.field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field [aria-invalid="true"] { border-color: var(--danger); }
+
+.field-error {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+/* An icon as well as colour, so the error is not colour-only */
+.field-error::before { content: "⚠"; }
+
+.field-ok { margin: 0; font-size: 0.82rem; color: var(--accent-ink); }
+
+/* Radio / checkbox groups */
+fieldset.field { border: 0; padding: 0; margin: 0 0 1.1rem; }
+fieldset.field legend { padding: 0; margin-bottom: 0.4rem; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+.choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.choice input { accent-color: var(--accent); margin: 0; }
+.choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+.check input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+
+.form-actions { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
+.form-actions .push { margin-left: auto; }
+
+.status-msg {
+  margin: 1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.status-msg.error { color: var(--danger); border: 1px solid var(--danger); background: rgba(248,113,113,.08); }
+.status-msg.success { color: var(--accent-ink); border: 1px solid var(--accent); background: var(--accent-soft); }
