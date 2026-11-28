@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Audit | Week 9</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0e1b2d;
+      --panel-2: #14263d;
+      --text: #edf5ff;
+      --muted: #9fb2c9;
+      --line: #263b57;
+      --cyan: #55d6be;
+      --gold: #f4be55;
+      --blue: #75a7ff;
+      --green: #4ade80;
+      --red: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(85, 214, 190, 0.12), transparent 24rem),
+        radial-gradient(circle at 10% 90%, rgba(117, 167, 255, 0.10), transparent 22rem),
+        var(--bg);
+      color: var(--text);
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 38px 0 70px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .back:hover { color: var(--cyan); }
+
+    /* ---- Hero ---- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(14, 27, 45, 0.92);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-copy {
+      padding: clamp(28px, 5vw, 54px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: var(--cyan);
+      font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      max-width: 14ch;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-copy p {
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: clamp(15px, 1.8vw, 18px);
+      line-height: 1.75;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 750;
+      transition: 160ms ease;
+    }
+
+    .button.primary {
+      border-color: var(--cyan);
+      background: var(--cyan);
+      color: #062018;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    /* Portfolio screenshot panel */
+    .portfolio-panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(14, 27, 45, 0.92);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 46px;
+      padding: 0 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .browser-bar i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+
+    .browser-bar i:first-child { background: #ff786e; }
+    .browser-bar i:nth-child(2) { background: var(--gold); }
+    .browser-bar i:nth-child(3) { background: var(--cyan); }
+
+    .portfolio-panel img {
+      display: block;
+      width: 100%;
+      height: calc(100% - 46px);
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* ---- Lighthouse comparison ---- */
+    .section {
+      margin-top: 38px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .score-panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(14, 27, 45, 0.92);
+      overflow: hidden;
+    }
+
+    .score-panel-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .score-panel-header.before { color: var(--red); }
+    .score-panel-header.after  { color: var(--green); }
+
+    .score-panel-header .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot.before { background: var(--red); }
+    .dot.after  { background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+    .score-panel img {
+      display: block;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .score-badges {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 0 20px 20px;
+    }
+
+    .badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-2);
+    }
+
+    .badge .score {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge .label {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .score.good   { color: var(--green); }
+    .score.medium { color: var(--gold); }
+
+    .delta-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .delta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(14, 27, 45, 0.92);
+    }
+
+    .delta .change {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .delta .change.up   { color: var(--green); }
+    .delta .change.same { color: var(--muted); }
+
+    .delta .metric {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* ---- Audit cards ---- */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .audit-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(14, 27, 45, 0.92);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .audit-card:nth-child(4),
+    .audit-card:nth-child(5) {
+      grid-column: span 1;
+    }
+
+    .audit-number {
+      color: var(--gold);
+      font: 800 12px ui-monospace, monospace;
+    }
+
+    .audit-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .cat-perf {
+      background: rgba(117, 167, 255, 0.15);
+      color: var(--blue);
+    }
+
+    .cat-a11y {
+      background: rgba(85, 214, 190, 0.15);
+      color: var(--cyan);
+    }
+
+    .audit-card h3 {
+      margin: 14px 0 8px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .audit-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .fix-block {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--cyan);
+      background: rgba(85, 214, 190, 0.06);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .fix-block strong {
+      display: block;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 860px) {
+      .hero,
+      .scores-grid { grid-template-columns: 1fr; }
+
+      .audit-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 20px, 1120px); }
+      .hero-copy { padding: 24px 20px; }
+      h1 { font-size: 40px; }
+      .audit-grid { grid-template-columns: 1fr; }
+      .score-badges,
+      .delta-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../../index.html">&larr; Back to course portfolio</a>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Week 9 &middot; Accessibility Audit</div>
+        <h1>Fixing failing audits</h1>
+        <p>
+          I ran Lighthouse on my portfolio site and resolved every failing audit: render-blocking
+          resources, forced reflows, unminified scripts, long critical-request chains and a
+          low-contrast text colour. Performance jumped from&nbsp;93 to&nbsp;100 and Accessibility
+          from&nbsp;96 to&nbsp;100.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://thewinnerofsurvivor.github.io/portfolio/" target="_blank" rel="noreferrer">View live site</a>
+          <a class="button" href="https://github.com/thewinnerofsurvivor/portfolio" target="_blank" rel="noreferrer">View repository</a>
+        </div>
+      </div>
+
+      <div class="portfolio-panel" aria-label="Screenshot of the portfolio website">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="images/portfolio-preview.png" alt="Ooi Yong Wee portfolio hero section showing name, tagline and code card">
+      </div>
+    </section>
+
+    <!-- Lighthouse scores -->
+    <section class="section">
+      <div class="section-title">
+        <h2>Lighthouse scores</h2>
+        <span>Before &amp; after the audit fixes</span>
+      </div>
+
+      <div class="scores-grid">
+        <div class="score-panel">
+          <div class="score-panel-header before">
+            <span class="dot before"></span> Before
+          </div>
+          <img src="images/lighthouse-before.png" alt="Lighthouse scores before: Performance 93, Accessibility 96, Best Practices 96, SEO 100">
+          <div class="score-badges">
+            <div class="badge"><span class="score medium">93</span><span class="label">Performance</span></div>
+            <div class="badge"><span class="score medium">96</span><span class="label">Accessibility</span></div>
+            <div class="badge"><span class="score medium">96</span><span class="label">Best Practices</span></div>
+            <div class="badge"><span class="score good">100</span><span class="label">SEO</span></div>
+          </div>
+        </div>
+
+        <div class="score-panel">
+          <div class="score-panel-header after">
+            <span class="dot after"></span> After
+          </div>
+          <img src="images/lighthouse-after.png" alt="Lighthouse scores after: Performance 100, Accessibility 100, Best Practices 96, SEO 100">
+          <div class="score-badges">
+            <div class="badge"><span class="score good">100</span><span class="label">Performance</span></div>
+            <div class="badge"><span class="score good">100</span><span class="label">Accessibility</span></div>
+            <div class="badge"><span class="score medium">96</span><span class="label">Best Practices</span></div>
+            <div class="badge"><span class="score good">100</span><span class="label">SEO</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="delta-row">
+        <div class="delta"><span class="change up">+7</span><span class="metric">Performance</span></div>
+        <div class="delta"><span class="change up">+4</span><span class="metric">Accessibility</span></div>
+        <div class="delta"><span class="change same">0</span><span class="metric">Best Practices</span></div>
+        <div class="delta"><span class="change same">0</span><span class="metric">SEO</span></div>
+      </div>
+    </section>
+
+    <!-- Audit findings -->
+    <section class="section">
+      <div class="section-title">
+        <h2>Audits fixed</h2>
+        <span>5 failing issues resolved</span>
+      </div>
+
+      <div class="audit-grid">
+
+        <article class="audit-card">
+          <span class="audit-number">01 / PERFORMANCE</span>
+          <div><span class="audit-category cat-perf">Performance</span></div>
+          <h3>Render-blocking resources</h3>
+          <p>
+            Requests for scripts and stylesheets were blocking the browser from painting the page,
+            delaying the Largest Contentful Paint (LCP) metric.
+          </p>
+          <div class="fix-block">
+            <strong>Fix applied</strong>
+            Added <code>defer</code> to non-critical script tags so the browser can parse and render
+            the HTML first, then execute the scripts after the initial paint.
+          </div>
+        </article>
+
+        <article class="audit-card">
+          <span class="audit-number">02 / PERFORMANCE</span>
+          <div><span class="audit-category cat-perf">Performance</span></div>
+          <h3>Forced reflows from layout thrashing</h3>
+          <p>
+            JavaScript was reading geometric properties (such as <code>offsetWidth</code>) after
+            invalidating styles, forcing the browser to recalculate layout mid-script.
+          </p>
+          <div class="fix-block">
+            <strong>Fix applied</strong>
+            Batched all DOM reads before writes. Geometric properties are read once up-front;
+            style changes are applied separately so the browser only recalculates layout once.
+          </div>
+        </article>
+
+        <article class="audit-card">
+          <span class="audit-number">03 / PERFORMANCE</span>
+          <div><span class="audit-category cat-perf">Performance</span></div>
+          <h3>Unminified JavaScript files</h3>
+          <p>
+            JavaScript files were served in their original uncompressed form, increasing payload
+            sizes and extending parse time for the browser.
+          </p>
+          <div class="fix-block">
+            <strong>Fix applied</strong>
+            Minified all JavaScript files to remove whitespace, comments and redundant characters,
+            reducing the total script payload size.
+          </div>
+        </article>
+
+        <article class="audit-card">
+          <span class="audit-number">04 / PERFORMANCE</span>
+          <div><span class="audit-category cat-perf">Performance</span></div>
+          <h3>Long critical request chains</h3>
+          <p>
+            A chain of dependent network requests was making the browser wait for each resource
+            before it could request the next, increasing the total load time significantly.
+          </p>
+          <div class="fix-block">
+            <strong>Fix applied</strong>
+            Reduced chain depth by inlining critical CSS and deferring non-essential resources,
+            so the browser can fetch the most important assets in parallel.
+          </div>
+        </article>
+
+        <article class="audit-card">
+          <span class="audit-number">05 / ACCESSIBILITY</span>
+          <div><span class="audit-category cat-a11y">Accessibility</span></div>
+          <h3>Insufficient colour contrast</h3>
+          <p>
+            Some text colours did not meet the WCAG AA minimum contrast ratio of 4.5&thinsp;:&thinsp;1
+            against their backgrounds, making them hard or impossible to read for users with
+            low vision.
+          </p>
+          <div class="fix-block">
+            <strong>Fix applied</strong>
+            Updated foreground colours on the affected elements to pass the WCAG AA contrast
+            threshold, verified with a contrast-ratio checker before committing the change.
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+</body>
+</html>
