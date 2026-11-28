@@ -4,473 +4,483 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio with Git | Week 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
+    /* ---- Design tokens (match index.html) ---- */
     :root {
-      --bg: #07111f;
-      --panel: #0e1b2d;
-      --panel-2: #14263d;
-      --text: #edf5ff;
-      --muted: #9fb2c9;
-      --line: #263b57;
-      --cyan: #55d6be;
-      --gold: #f4be55;
-      --blue: #75a7ff;
+      color-scheme: dark;
+      --bg:          #0d1b1e;
+      --surface:     rgba(18, 37, 42, 0.82);
+      --surface-2:   #183036;
+      --ink:         #eef6f4;
+      --ink-2:       #b4c8c4;
+      --ink-3:       #7f9893;
+      --line:        #22393e;
+      --accent:      #2dd4bf;
+      --accent-ink:  #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --warm:        #fb923c;
+      --warm-soft:   rgba(251, 146, 60, 0.12);
+      --shadow:      0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+      --shadow-lg:   0 2px 4px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.4);
+      --radius:      14px;
+      --mono:        "JetBrains Mono", ui-monospace, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
       background:
-        radial-gradient(circle at 85% 10%, rgba(85, 214, 190, 0.12), transparent 24rem),
-        radial-gradient(circle at 10% 90%, rgba(117, 167, 255, 0.10), transparent 22rem),
-        var(--bg);
-      color: var(--text);
+        radial-gradient(600px 300px at 85% 10%, rgba(20,184,166,.25), transparent 70%),
+        radial-gradient(500px 260px at 10% 90%, rgba(234,88,12,.18), transparent 70%);
     }
 
-    a { color: inherit; }
+    body::after {
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
 
-    .shell {
-      width: min(1120px, calc(100% - 32px));
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 38px 0 70px;
+      padding: 0 1.25rem;
     }
 
+    main { padding-bottom: 5rem; }
+
+    /* ---- Back link ---- */
     .back {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      margin-bottom: 28px;
+      gap: 0.4rem;
+      padding: 2rem 0 0;
+      color: var(--ink-3);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s;
     }
 
-    .back:hover { color: var(--cyan); }
+    .back:hover { color: var(--accent); }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 28px;
-      align-items: stretch;
-    }
+    /* ---- Hero ---- */
+    .hero { padding: 2.25rem 0 0; }
 
-    .hero-copy,
-    .portfolio-preview,
-    .panel {
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(14, 27, 45, 0.92);
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
-    }
-
-    .hero-copy {
-      padding: clamp(28px, 5vw, 54px);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-      color: var(--cyan);
-      font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.12em;
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
       text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
     }
 
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 16px var(--cyan);
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
     }
 
-    h1 {
-      margin: 0 0 16px;
-      max-width: 11ch;
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 0.98;
-      letter-spacing: -0.055em;
+    .hero .lead {
+      margin: 0;
+      max-width: 76ch;
+      font-size: 1.05rem;
+      color: var(--ink-2);
+      line-height: 1.8;
     }
 
-    .hero-copy p {
-      max-width: 58ch;
-      color: var(--muted);
-      font-size: clamp(16px, 2vw, 19px);
-      line-height: 1.75;
-    }
-
-    .actions {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 26px;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
     }
 
-    .button {
+    .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 18px;
-      border: 1px solid var(--line);
+      gap: 0.5rem;
+      padding: 0.7rem 1.25rem;
       border-radius: 10px;
-      text-decoration: none;
-      font-weight: 750;
-      transition: 160ms ease;
+      font-size: 0.925rem;
+      font-weight: 600;
+      transition: transform 0.15s, background-color 0.15s, border-color 0.15s;
     }
 
-    .button.primary {
-      border-color: var(--cyan);
-      background: var(--cyan);
-      color: #062018;
-    }
+    .btn:hover { transform: translateY(-1px); }
 
-    .button:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-    }
+    .btn-primary { background-color: #14b8a6; color: #04201d; }
+    .btn-primary:hover { background-color: var(--accent); }
 
-    .portfolio-preview {
+    .btn-ghost { border: 1px solid rgba(255,255,255,.18); color: var(--ink); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.4); }
+
+    /* ---- Full-width screenshot ---- */
+    .screenshot-wrap {
+      margin-top: 2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
-      min-height: 420px;
     }
 
     .browser-bar {
       display: flex;
       align-items: center;
       gap: 7px;
-      height: 46px;
-      padding: 0 15px;
+      height: 44px;
+      padding: 0 1rem;
       border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
     }
 
     .browser-bar i {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: var(--line);
     }
 
-    .browser-bar i:first-child { background: #ff786e; }
-    .browser-bar i:nth-child(2) { background: var(--gold); }
-    .browser-bar i:nth-child(3) { background: var(--cyan); }
+    .browser-bar i:nth-child(1) { background: #ff5f57; }
+    .browser-bar i:nth-child(2) { background: #febc2e; }
+    .browser-bar i:nth-child(3) { background: #28c840; }
 
-    .preview-site {
-      padding: 42px 34px;
-      background:
-        linear-gradient(135deg, rgba(85, 214, 190, 0.09), transparent 45%),
-        #0a1525;
-      min-height: 374px;
+    .screenshot-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
-    .preview-site .available {
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+    /* ---- Section ---- */
+    .section { padding: 3rem 0 0; }
 
-    .preview-site h2 {
-      margin: 12px 0 8px;
-      font-size: clamp(26px, 4vw, 42px);
-      letter-spacing: -0.04em;
-    }
-
-    .preview-site h3 {
-      margin: 0;
-      color: #b8c9df;
-      font-size: clamp(16px, 2.5vw, 24px);
-    }
-
-    .preview-line {
-      width: 88%;
-      height: 8px;
-      margin-top: 25px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--line) 70%, transparent 70%);
-    }
-
-    .preview-line.short {
-      width: 58%;
-      margin-top: 10px;
-    }
-
-    .preview-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 32px;
-    }
-
-    .preview-cards span {
-      height: 78px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(20, 38, 61, 0.72);
-    }
-
-    .section {
-      margin-top: 38px;
-    }
-
-    .section-title {
+    .section-head {
       display: flex;
-      align-items: end;
+      flex-wrap: wrap;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: 0.5rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
     }
 
-    .section-title h2 {
+    .section-head h2 {
       margin: 0;
-      font-size: 28px;
-      letter-spacing: -0.03em;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    .section-title span {
-      color: var(--muted);
-      font-size: 13px;
+    .section-head .sub {
+      color: var(--ink-3);
+      font-size: 0.85rem;
     }
 
-    .grid {
+    /* ---- Log entries (shared by both sections) ---- */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .log-entry {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: 160px 1fr;
+      gap: 2.5rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .panel { padding: 22px; }
+    .log-entry:last-child { border-bottom: none; }
 
-    .panel-number {
-      color: var(--gold);
-      font: 800 12px ui-monospace, monospace;
+    .log-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-top: 0.15rem;
     }
 
-    .panel h3 {
-      margin: 14px 0 8px;
-      font-size: 18px;
+    .log-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
     }
 
-    .panel p {
+    .log-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tag-accent { background-color: var(--accent-soft); color: var(--accent-ink); }
+    .tag-warm   { background-color: var(--warm-soft);   color: var(--warm); }
+
+    .log-body h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .log-body p {
       margin: 0;
-      color: var(--muted);
-      line-height: 1.65;
-      font-size: 14px;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      line-height: 1.8;
     }
 
-    .timeline {
-      position: relative;
+    /* ---- Commit log (narrower left col) ---- */
+    .commit-log {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .commit-entry {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
+      grid-template-columns: 160px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      top: 16px;
-      height: 2px;
-      background: var(--line);
+    .commit-entry:last-child { border-bottom: none; }
+
+    .commit-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
 
-    .commit {
-      position: relative;
-      z-index: 1;
-      min-width: 0;
+    .commit-idx {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
     }
 
-    .commit-dot {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border: 6px solid var(--bg);
-      border-radius: 50%;
-      background: var(--cyan);
-      color: #062018;
-      font: 800 11px ui-monospace, monospace;
+    .commit-hash {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent-ink);
+      letter-spacing: 0.04em;
     }
 
-    .commit-card {
-      margin-top: 12px;
-      min-height: 128px;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--panel);
+    .commit-message {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
-    .commit-card code {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--blue);
-      font-size: 11px;
+    .commit-link {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      white-space: nowrap;
+      transition: color 0.15s;
     }
 
-    .commit-card strong {
-      display: block;
-      font-size: 14px;
-      line-height: 1.35;
-    }
+    .commit-link:hover { color: var(--accent); }
 
-    .commit-card a {
-      display: inline-block;
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 12px;
-      text-decoration: none;
-    }
-
-    .commit-card a:hover { color: var(--cyan); }
-
-    @media (max-width: 850px) {
-      .hero,
-      .grid { grid-template-columns: 1fr; }
-
-      .timeline {
+    /* ---- Responsive ---- */
+    @media (max-width: 700px) {
+      .log-entry {
         grid-template-columns: 1fr;
-        padding-left: 16px;
+        gap: 0.75rem;
       }
 
-      .timeline::before {
-        left: 32px;
-        right: auto;
-        top: 18px;
-        bottom: 18px;
-        width: 2px;
-        height: auto;
+      .log-meta { flex-direction: row; align-items: center; }
+
+      .commit-entry {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
       }
 
-      .commit {
-        display: grid;
-        grid-template-columns: 34px 1fr;
-        gap: 12px;
-      }
-
-      .commit-card { margin-top: 0; min-height: 0; }
-    }
-
-    @media (max-width: 520px) {
-      .shell { width: min(100% - 20px, 1120px); }
-      .hero-copy { padding: 24px 20px; }
-      h1 { font-size: 44px; }
-      .preview-cards { grid-template-columns: 1fr 1fr; }
-      .preview-cards span:last-child { display: none; }
+      .commit-link { align-self: flex-start; }
     }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <a class="back" href="../../index.html">&larr; Back to course portfolio</a>
+  <div class="container">
+    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
+  </div>
 
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow">Week 10 &middot; Monday &middot; Git Project</div>
+  <main>
+
+    <!-- Hero: full width, single column -->
+    <div class="container">
+      <section class="hero">
+        <p class="kicker">Week 10 &middot; Monday &middot; Git Project</p>
         <h1>My developer portfolio</h1>
-        <p>
+        <p class="lead">
           I created a personal portfolio repository and used Git to build it section by section:
-          introduction, skills, projects and contact. Each commit records a meaningful, reviewable step
-          instead of saving the complete site as a single change.
+          introduction, skills, projects and contact. Each commit records a meaningful, reviewable
+          step instead of saving the complete site as a single change.
         </p>
-        <div class="actions">
-          <a class="button primary" href="https://thewinnerofsurvivor.github.io/portfolio/" target="_blank" rel="noreferrer">View live site</a>
-          <a class="button" href="https://github.com/thewinnerofsurvivor/portfolio" target="_blank" rel="noreferrer">View repository</a>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://thewinnerofsurvivor.github.io/portfolio/" target="_blank" rel="noreferrer">View live site</a>
+          <a class="btn btn-ghost" href="https://github.com/thewinnerofsurvivor/portfolio" target="_blank" rel="noreferrer">View repository</a>
         </div>
-      </div>
+      </section>
 
-      <div class="portfolio-preview" aria-label="Preview of the portfolio website">
+      <!-- Full-width portfolio screenshot -->
+      <div class="screenshot-wrap">
         <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="preview-site">
-          <span class="available">Available for opportunities</span>
-          <h2>Ooi Yong Wee</h2>
-          <h3>I build modern web experiences</h3>
-          <div class="preview-line"></div>
-          <div class="preview-line short"></div>
-          <div class="preview-cards" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img src="../../Week%209/week9_1/images/portfolio-preview.png" alt="Ooi Yong Wee portfolio hero section showing name, tagline and code card">
+      </div>
+    </div>
+
+    <!-- What the portfolio includes -->
+    <div class="container">
+      <section class="section">
+        <div class="section-head">
+          <h2>What the portfolio includes</h2>
+          <span class="sub">Built for clarity and usability</span>
         </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="section-title">
-        <h2>What the portfolio includes</h2>
-        <span>Built for clarity and usability</span>
-      </div>
-      <div class="grid">
-        <article class="panel">
-          <span class="panel-number">01 / PROJECTS</span>
-          <h3>Selected work</h3>
-          <p>Stock screening and Meod Farms applications are presented with their purpose, technology and contribution.</p>
-        </article>
-        <article class="panel">
-          <span class="panel-number">02 / SKILLS</span>
-          <h3>Development toolkit</h3>
-          <p>Front-end, back-end, database, workflow and professional skills are grouped into clear categories.</p>
-        </article>
-        <article class="panel">
-          <span class="panel-number">03 / CONTACT</span>
-          <h3>Ways to connect</h3>
-          <p>Visitors can find email, phone and LinkedIn details and can also complete a contact form.</p>
-        </article>
-      </div>
-    </section>
+        <div class="log-list">
 
-    <section class="section">
-      <div class="section-title">
-        <h2>Meaningful Git commits</h2>
-        <span>Version history from the portfolio repository</span>
-      </div>
-      <div class="timeline">
-        <article class="commit">
-          <div class="commit-dot">01</div>
-          <div class="commit-card">
-            <code>757cccb</code>
-            <strong>Create index.html</strong>
-            <a href="https://github.com/thewinnerofsurvivor/portfolio/commit/757cccb546e2a59871be7ea3b8a961046cd3b4a2" target="_blank" rel="noreferrer">View commit &rarr;</a>
+          <article class="log-entry">
+            <div class="log-meta">
+              <span class="log-num">01 / 03</span>
+              <span class="log-tag tag-warm">Projects</span>
+            </div>
+            <div class="log-body">
+              <h3>Selected work</h3>
+              <p>
+                Stock screening and Meod Farms applications are presented with their purpose,
+                technology and contribution, giving visitors a clear picture of what I have built
+                and the role I played in each.
+              </p>
+            </div>
+          </article>
+
+          <article class="log-entry">
+            <div class="log-meta">
+              <span class="log-num">02 / 03</span>
+              <span class="log-tag tag-accent">Skills</span>
+            </div>
+            <div class="log-body">
+              <h3>Development toolkit</h3>
+              <p>
+                Front-end, back-end, database, workflow and professional skills are grouped into
+                clear categories so recruiters and collaborators can quickly find what they are
+                looking for.
+              </p>
+            </div>
+          </article>
+
+          <article class="log-entry">
+            <div class="log-meta">
+              <span class="log-num">03 / 03</span>
+              <span class="log-tag tag-accent">Contact</span>
+            </div>
+            <div class="log-body">
+              <h3>Ways to connect</h3>
+              <p>
+                Visitors can find email, phone and LinkedIn details and can also complete a contact
+                form directly on the page, lowering the barrier to getting in touch.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- Git commit log -->
+    <div class="container">
+      <section class="section">
+        <div class="section-head">
+          <h2>Meaningful Git commits</h2>
+          <span class="sub">Version history from the portfolio repository</span>
+        </div>
+
+        <div class="commit-log">
+
+          <div class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">01 / 05</span>
+              <span class="commit-hash">757cccb</span>
+            </div>
+            <span class="commit-message">Create index.html</span>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/757cccb546e2a59871be7ea3b8a961046cd3b4a2" target="_blank" rel="noreferrer">View commit &#8594;</a>
           </div>
-        </article>
-        <article class="commit">
-          <div class="commit-dot">02</div>
-          <div class="commit-card">
-            <code>20bbf35</code>
-            <strong>Added Hero Section + Introduction</strong>
-            <a href="https://github.com/thewinnerofsurvivor/portfolio/commit/20bbf35f9e313fd1611a8323a716fce016e275a3" target="_blank" rel="noreferrer">View commit &rarr;</a>
+
+          <div class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">02 / 05</span>
+              <span class="commit-hash">20bbf35</span>
+            </div>
+            <span class="commit-message">Added Hero Section + Introduction</span>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/20bbf35f9e313fd1611a8323a716fce016e275a3" target="_blank" rel="noreferrer">View commit &#8594;</a>
           </div>
-        </article>
-        <article class="commit">
-          <div class="commit-dot">03</div>
-          <div class="commit-card">
-            <code>fe9cdda</code>
-            <strong>Added Skills Section</strong>
-            <a href="https://github.com/thewinnerofsurvivor/portfolio/commit/fe9cddaa25a8b1e53ec6b58eb2ce68672c0846a5" target="_blank" rel="noreferrer">View commit &rarr;</a>
+
+          <div class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">03 / 05</span>
+              <span class="commit-hash">fe9cdda</span>
+            </div>
+            <span class="commit-message">Added Skills Section</span>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/fe9cddaa25a8b1e53ec6b58eb2ce68672c0846a5" target="_blank" rel="noreferrer">View commit &#8594;</a>
           </div>
-        </article>
-        <article class="commit">
-          <div class="commit-dot">04</div>
-          <div class="commit-card">
-            <code>b38baea</code>
-            <strong>Added Projects Section</strong>
-            <a href="https://github.com/thewinnerofsurvivor/portfolio/commit/b38baea0b9a6bd39979920f01afa3070bcb26f7e" target="_blank" rel="noreferrer">View commit &rarr;</a>
+
+          <div class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">04 / 05</span>
+              <span class="commit-hash">b38baea</span>
+            </div>
+            <span class="commit-message">Added Projects Section</span>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/b38baea0b9a6bd39979920f01afa3070bcb26f7e" target="_blank" rel="noreferrer">View commit &#8594;</a>
           </div>
-        </article>
-        <article class="commit">
-          <div class="commit-dot">05</div>
-          <div class="commit-card">
-            <code>976b7ae</code>
-            <strong>Added Contact Section</strong>
-            <a href="https://github.com/thewinnerofsurvivor/portfolio/commit/976b7aea058a6fc148a378e0cab6f1a4605ba511" target="_blank" rel="noreferrer">View commit &rarr;</a>
+
+          <div class="commit-entry">
+            <div class="commit-meta">
+              <span class="commit-idx">05 / 05</span>
+              <span class="commit-hash">976b7ae</span>
+            </div>
+            <span class="commit-message">Added Contact Section</span>
+            <a class="commit-link" href="https://github.com/thewinnerofsurvivor/portfolio/commit/976b7aea058a6fc148a378e0cab6f1a4605ba511" target="_blank" rel="noreferrer">View commit &#8594;</a>
           </div>
-        </article>
-      </div>
-    </section>
+
+        </div>
+      </section>
+    </div>
+
   </main>
 </body>
 </html>
