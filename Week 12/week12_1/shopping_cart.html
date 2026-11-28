@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 12 homework: an interactive React shopping cart with add/remove, quantity controls and totals computed from useState.">
+  <title>Interactive Shopping Cart | Week 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .container { max-width: 1200px; }
+
+    h2 { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+
+    /* ---- Layout: product list + sticky cart sidebar ---- */
+    .shop {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 1.75rem;
+      align-items: start;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .shop { grid-template-columns: 1fr; }
+    }
+
+    /* ---- Product cards ---- */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .product {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .product:hover { transform: translateY(-2px); }
+    .product.in-cart { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+
+    .product img { display: block; width: 100%; height: auto; aspect-ratio: 32 / 22; object-fit: cover; }
+
+    .product-body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem 1.15rem; flex: 1; }
+    .product h3 { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+    .product .price { margin: 0 0 0.5rem; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+
+    .product-actions { display: flex; gap: 0.5rem; margin-top: auto; }
+    .product-actions .btn { padding: 0.5rem 0.8rem; font-size: 0.85rem; }
+    .product-actions .btn.primary { flex: 1; }
+
+    /* ---- Cart sidebar ---- */
+    .cart { position: sticky; top: 1.25rem; }
+
+    .cart-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .cart-head h2 { margin: 0; }
+
+    .badge {
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .empty { margin: 0; padding: 1.5rem 0; color: var(--ink-3); text-align: center; }
+
+    .cart-list { list-style: none; margin: 0; padding: 0; }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      grid-template-areas:
+        "img info remove"
+        "img qty  total";
+      gap: 0.35rem 0.75rem;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .cart-item:first-child { border-top: 0; padding-top: 0; }
+    .cart-item img { grid-area: img; width: 64px; height: 44px; border-radius: 8px; object-fit: cover; }
+    .cart-item p { margin: 0; }
+    .cart-item-info { grid-area: info; min-width: 0; }
+    .cart-item-name { font-weight: 700; font-size: 0.92rem; line-height: 1.3; }
+    .cart-item-unit { font-size: 0.78rem; color: var(--ink-3); }
+    .line-total { grid-area: total; justify-self: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .qty {
+      grid-area: qty;
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 30px; height: 28px;
+      font: inherit; font-weight: 700;
+      border: 0;
+      background: var(--surface-2);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .qty-btn:hover:not(:disabled) { color: var(--accent-ink); }
+    .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qty-value { min-width: 2rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .remove {
+      grid-area: remove;
+      justify-self: end;
+      width: 26px; height: 26px;
+      border: 0; border-radius: 6px;
+      font-size: 1.15rem; line-height: 1;
+      background: transparent;
+      color: var(--ink-3);
+      cursor: pointer;
+    }
+    .remove:hover { color: var(--danger); background: rgba(248, 113, 113, 0.1); }
+
+    .hint { margin: 0.75rem 0 0; font-size: 0.82rem; color: var(--warm); }
+
+    .totals { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .totals div { display: flex; justify-content: space-between; padding: 0.15rem 0; color: var(--ink-2); }
+    .totals dd { margin: 0; font-variant-numeric: tabular-nums; }
+    .totals .grand { margin-top: 0.4rem; color: var(--ink); font-size: 1.2rem; font-weight: 800; }
+
+    .cart-actions { display: flex; gap: 0.5rem; margin-top: 1.1rem; }
+    .cart-actions .primary { flex: 1; }
+
+    /* ---- Order confirmation ---- */
+    .order-msg {
+      position: relative;
+      margin: 2rem 0 0;
+      padding: 0.9rem 3rem 0.9rem 1.1rem;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+    }
+    .dismiss {
+      position: absolute; top: 50%; right: 0.6rem; transform: translateY(-50%);
+      width: 28px; height: 28px;
+      border: 0; border-radius: 6px;
+      background: transparent; color: var(--ink-2);
+      font-size: 1.2rem; cursor: pointer;
+    }
+    .dismiss:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 12 &middot; Monday &middot; Homework</p>
+      <h1>Interactive Shopping Cart</h1>
+      <p class="lead">
+        <code>ShoppingCart</code> owns one piece of state, an array of cart items, and lifts it above
+        its two children. <code>ProductList</code> adds and removes items through callbacks;
+        <code>CartPanel</code> shows quantities and a total that is computed from state on every render.
+      </p>
+      <ul class="tree" aria-label="Component tree">
+        <li class="parent">ShoppingCart (state: cart)</li>
+        <li>ProductList &rarr; ProductCard</li>
+        <li>CartPanel &rarr; CartItem</li>
+      </ul>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Data first, then children before the parents that use them -->
+  <script src="data/products.js"></script>
+  <script type="text/babel" src="components/cart/ProductCard.jsx"></script>
+  <script type="text/babel" src="components/cart/ProductList.jsx"></script>
+  <script type="text/babel" src="components/cart/CartItem.jsx"></script>
+  <script type="text/babel" src="components/cart/CartPanel.jsx"></script>
+  <script type="text/babel" src="components/cart/ShoppingCart.jsx"></script>
+  <script type="text/babel" src="components/cart/CartApp.jsx"></script>
+</body>
+</html>

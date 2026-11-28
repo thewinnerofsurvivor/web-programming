@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 12 code challenge: a React counter with +1, -1, Reset, Undo and a history of the last five values, built with useState.">
+  <title>Counter with History | Week 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .counter {
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .count {
+      margin: 0.25rem 0 1.25rem;
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .history { margin: 1.5rem 0 0.25rem; color: var(--ink-2); }
+    .history-values { font-size: 1rem; }
+    .history-meta { margin: 0; font-size: 0.8rem; color: var(--ink-3); }
+
+    .rules {
+      margin: 2rem 0 0;
+      padding-left: 1.2rem;
+      max-width: 72ch;
+      color: var(--ink-2);
+    }
+    .rules li { margin-bottom: 0.35rem; }
+
+    @media (max-width: 420px) {
+      .controls { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 12 &middot; Monday &middot; Code Challenge</p>
+      <h1>Counter with History</h1>
+      <p class="lead">
+        A counter that remembers. Two <code>useState</code> variables, <code>count</code> and
+        <code>history</code>, change together through one helper, so every new value is appended to
+        history and <strong>Undo</strong> can step back to the previous one.
+      </p>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+
+    <ul class="rules">
+      <li>History is updated with <code>[...prev, next]</code> and <code>prev.slice(0, -1)</code>, never <code>push</code>/<code>pop</code>.</li>
+      <li>The full history is kept so Undo can go all the way back; only the last five values are shown.</li>
+      <li>A value is added only when the count actually changes, so Reset at 0 is disabled.</li>
+    </ul>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" src="components/CounterWithHistory.jsx"></script>
+  <script type="text/babel" src="components/CounterApp.jsx"></script>
+</body>
+</html>
