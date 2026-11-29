@@ -7,7 +7,7 @@
   <title>Weather Dashboard | Week 12</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/base.css">
   <style>
     h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
@@ -87,7 +87,7 @@
     .state.loading { display: flex; align-items: center; gap: 0.6rem; color: var(--warm); border-color: var(--warm); }
     .state.error {
       display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-      color: var(--danger); border: 1px solid var(--danger); background: rgba(248,113,113,.08);
+      color: var(--danger); border: 1px solid var(--danger); background: var(--danger-soft);
     }
     .state.error p { margin: 0; }
 
@@ -105,7 +105,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background:
-        radial-gradient(400px 200px at 100% 0%, rgba(45,212,191,.16), transparent 70%),
+        radial-gradient(400px 200px at 100% 0%, rgba(253,224,71,.35), transparent 70%),
         var(--surface);
       box-shadow: var(--shadow);
       transition: opacity 0.2s;
@@ -134,7 +134,7 @@
       gap: 0.75rem;
       margin: 1.5rem 0 0;
     }
-    .wc-stats div { padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(0,0,0,.12); }
+    .wc-stats div { padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.65); }
     .wc-stats dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
     .wc-stats dd { margin: 0; font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
@@ -167,12 +167,32 @@
 
     .credit { margin-top: 2rem; font-size: 0.8rem; color: var(--ink-3); }
     .credit a { color: var(--accent-ink); text-decoration: underline; }
+    /* ---- Theme: clear sky (blue gradient, frosted glass, sunny accents) ---- */
+    :root {
+      color-scheme: light;
+      --bg: #dff1ff; --surface: rgba(255,255,255,.72); --surface-2: #ffffff;
+      --ink: #0c2440; --ink-2: #3a5675; --ink-3: #56708e; --line: #c9e0f3;
+      --accent: #0369a1; --accent-hover: #075985; --accent-ink: #0369a1; --accent-soft: #e0f2fe; --on-accent: #ffffff;
+      --warm: #c2410c; --warm-soft: #ffedd5; --on-warm: #ffffff;
+      --danger: #c81e1e; --danger-soft: #fde8e8;
+      --shadow: 0 12px 32px -14px rgba(12,36,64,.28); --radius: 22px; --btn-radius: 12px;
+      --mono: "DM Mono", ui-monospace, monospace;
+      --font-body: "Nunito", system-ui, sans-serif;
+      --font-display: "Nunito", system-ui, sans-serif;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(260px 260px at 88% 6%, rgba(253,224,71,.55), transparent 70%),
+        linear-gradient(180deg, #bfe3ff 0%, #e8f5ff 50%, #fff6e8 100%);
+    }
+    h1 { font-weight: 900; letter-spacing: -0.02em; }
+    .panel, .weather-card, .day { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: rgba(255,255,255,.8); }
+    .tab.active { background: #ffffff; box-shadow: 0 2px 6px rgba(12,36,64,.12); }
+    .wc-temp { font-weight: 900; }
   </style>
 </head>
 <body>
-  <header class="container">
-    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
-  </header>
 
   <main class="container">
     <section class="hero">

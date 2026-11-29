@@ -1,44 +1,17 @@
-/* Shared layout and design tokens for the Week 12 pages (match index.html) */
-:root {
-  color-scheme: dark;
-  --bg:          #0d1b1e;
-  --surface:     rgba(18, 37, 42, 0.82);
-  --surface-2:   #183036;
-  --ink:         #eef6f4;
-  --ink-2:       #b4c8c4;
-  --ink-3:       #7f9893;
-  --line:        #22393e;
-  --accent:      #2dd4bf;
-  --accent-ink:  #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.12);
-  --warm:        #fb923c;
-  --warm-soft:   rgba(251, 146, 60, 0.12);
-  --danger:      #f87171;
-  --shadow:      0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
-  --radius:      14px;
-  --mono:        "JetBrains Mono", ui-monospace, Consolas, monospace;
-}
+/* Shared layout for the pages in this folder.
+   Colours and fonts are NOT set here: each page defines its own theme
+   tokens (--bg, --ink, --accent, --font-body, ...) in its own <style>. */
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg);
+  font-family: var(--font-body, system-ui, sans-serif);
+  background: var(--bg);
   color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(600px 300px at 85% 10%, rgba(20,184,166,.25), transparent 70%),
-    radial-gradient(500px 260px at 10% 90%, rgba(234,88,12,.18), transparent 70%);
+  min-height: 100vh;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -47,20 +20,10 @@ button:focus-visible,
 textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
-main { padding-bottom: 5rem; }
-
-.back {
-  display: inline-flex;
-  margin-top: 2rem;
-  color: var(--ink-3);
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 6px;
-}
-.back:hover { color: var(--accent); }
+main.container { padding-top: 3rem; padding-bottom: 5rem; }
 
 /* ---- Hero ---- */
-.hero { padding: 2.25rem 0 0.5rem; }
+.hero { padding: 1rem 0 0.5rem; }
 
 .kicker {
   font-family: var(--mono);
@@ -73,11 +36,14 @@ main { padding-bottom: 5rem; }
 
 h1 {
   margin: 0 0 1rem;
+  font-family: var(--font-display, inherit);
   font-size: clamp(2rem, 5vw, 3.25rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
+
+h2, h3 { font-family: var(--font-display, inherit); }
 
 .lead { margin: 0; max-width: 72ch; color: var(--ink-2); font-size: 1.05rem; }
 
@@ -127,7 +93,7 @@ code {
   font-size: 0.95rem;
   padding: 0.6rem 1.1rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--btn-radius, 10px);
   background: var(--surface-2);
   color: var(--ink);
   cursor: pointer;
@@ -137,10 +103,10 @@ code {
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #062a26; }
-.btn.primary:hover:not(:disabled) { background: var(--accent-ink); }
-.btn.warm { background: var(--warm); border-color: var(--warm); color: #2a1204; }
-.btn.warm:hover:not(:disabled) { background: #fdba74; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.warm { background: var(--warm); border-color: var(--warm); color: var(--on-warm); }
+.btn.warm:hover:not(:disabled) { filter: brightness(1.08); }
 .btn.ghost { background: transparent; }
 
 .demo { margin-top: 2.5rem; }

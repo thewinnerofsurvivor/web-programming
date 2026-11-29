@@ -7,7 +7,7 @@
   <title>Live Word Count | Week 12</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/base.css">
   <style>
     .word-counter { max-width: 640px; display: flex; flex-direction: column; gap: 0.9rem; }
@@ -46,12 +46,37 @@
     .word-counter .btn { align-self: flex-start; }
 
     @media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
+    /* ---- Theme: writer's notebook (warm paper, ink green, ruled lines) ---- */
+    :root {
+      color-scheme: light;
+      --bg: #f6f1e7; --surface: #fffdf8; --surface-2: #fffdf8;
+      --ink: #2a2620; --ink-2: #544c40; --ink-3: #74695a; --line: #e2d8c6;
+      --accent: #2f6b4f; --accent-hover: #25573f; --accent-ink: #2f6b4f; --accent-soft: #e3efe7; --on-accent: #ffffff;
+      --warm: #b4441c; --warm-soft: #f8e4da; --on-warm: #ffffff;
+      --danger: #b42318; --danger-soft: #fde8e6;
+      --shadow: 0 1px 0 #e2d8c6, 0 14px 34px -16px rgba(80,60,30,.3); --radius: 6px; --btn-radius: 999px;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --font-body: "Newsreader", Georgia, serif;
+      --font-display: "Newsreader", Georgia, serif;
+    }
+    body { font-size: 1.08rem; }
+    h1 { font-style: italic; font-weight: 600; letter-spacing: -0.015em; }
+    .word-counter { border-left: 4px solid var(--accent); }
+    textarea {
+      font-size: 1.12rem;
+      line-height: 1.9rem;
+      background-color: var(--surface-2);
+      background-image: linear-gradient(to bottom, transparent calc(1.9rem - 1px), var(--line) 0);
+      background-size: 100% 1.9rem;
+      background-position: 0 0.85rem;
+      background-attachment: local;
+    }
+    .stats div { background: var(--bg); border-style: dashed; }
+    .stats dt { font-family: var(--mono); font-size: 0.68rem; }
+    .stats dd { font-weight: 600; }
   </style>
 </head>
 <body>
-  <header class="container">
-    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
-  </header>
 
   <main class="container">
     <section class="hero">

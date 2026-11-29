@@ -7,33 +7,35 @@
   <title>Portfolio Gallery | Week 11</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
-    /* ---- Design tokens (match index.html) ---- */
+    /* ---- Theme: night studio (deep violet, pink highlights) ---- */
     :root {
       color-scheme: dark;
-      --bg:          #0d1b1e;
-      --surface:     rgba(18, 37, 42, 0.82);
-      --surface-2:   #183036;
-      --ink:         #eef6f4;
-      --ink-2:       #b4c8c4;
-      --ink-3:       #7f9893;
-      --line:        #22393e;
-      --accent:      #2dd4bf;
-      --accent-ink:  #5eead4;
-      --accent-soft: rgba(45, 212, 191, 0.12);
-      --warm:        #fb923c;
-      --warm-soft:   rgba(251, 146, 60, 0.12);
-      --shadow:      0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
-      --radius:      14px;
-      --mono:        "JetBrains Mono", ui-monospace, Consolas, monospace;
+      --bg:          #0e0b17;
+      --surface:     rgba(26, 20, 46, 0.85);
+      --surface-2:   #1f1838;
+      --ink:         #f3efff;
+      --ink-2:       #bcb3da;
+      --ink-3:       #8f86b0;
+      --line:        #2e2649;
+      --accent:      #a78bfa;
+      --accent-ink:  #c4b5fd;
+      --accent-soft: rgba(167, 139, 250, 0.14);
+      --warm:        #f9a8d4;
+      --warm-soft:   rgba(244, 114, 182, 0.14);
+      --shadow:      0 1px 2px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.7);
+      --radius:      20px;
+      --mono:        "Azeret Mono", ui-monospace, Consolas, monospace;
+      --font-body:   "Inter", system-ui, sans-serif;
+      --font-display: "Syne", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-body);
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.6;
@@ -47,8 +49,9 @@
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(600px 300px at 85% 10%, rgba(20,184,166,.25), transparent 70%),
-        radial-gradient(500px 260px at 10% 90%, rgba(234,88,12,.18), transparent 70%);
+        radial-gradient(700px 380px at 10% -5%, rgba(139,92,246,.30), transparent 70%),
+        radial-gradient(600px 340px at 95% 30%, rgba(236,72,153,.16), transparent 70%),
+        radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.5px) 0 0 / 22px 22px;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -69,19 +72,11 @@
     }
 
     .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
-    main { padding-bottom: 5rem; }
+    main.container { padding-top: 3rem; padding-bottom: 5rem; }
 
-    .back {
-      display: inline-flex;
-      margin-top: 2rem;
-      color: var(--ink-3);
-      font-size: 0.875rem;
-      font-weight: 500;
-    }
-    .back:hover { color: var(--accent); }
 
     /* ---- Hero ---- */
-    .hero { padding: 2.25rem 0 2rem; }
+    .hero { padding: 1rem 0 2rem; }
 
     .kicker {
       font-family: var(--mono);
@@ -116,7 +111,7 @@
 
     .filter {
       padding: 0.45rem 0.95rem;
-      border: 1px solid #3b5157;
+      border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--surface);
       color: var(--ink-2);
@@ -130,9 +125,9 @@
     .filter:hover { border-color: var(--accent); color: var(--ink); }
 
     .filter.is-active {
-      background: #14b8a6;
-      border-color: #14b8a6;
-      color: #04201d;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1a0f3a;
     }
 
     .result-count { margin: 1rem 0 1.25rem; font-size: 0.9rem; color: var(--ink-3); }
@@ -220,12 +215,20 @@
       border-radius: var(--radius);
       color: var(--ink-2);
     }
+    /* ---- Theme details ---- */
+    h1, .project-title { font-family: var(--font-display); }
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      background: linear-gradient(90deg, #f3efff, #c4b5fd 55%, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .project-title { font-size: 1.2rem; font-weight: 700; }
+    .project-card:hover { box-shadow: 0 24px 50px -20px rgba(139,92,246,.45); }
   </style>
 </head>
 <body>
-  <header class="container">
-    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
-  </header>
 
   <main class="container">
     <section class="hero">

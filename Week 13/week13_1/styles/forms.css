@@ -1,4 +1,4 @@
-/* Shared form styles for the Week 13 pages */
+/* Shared form layout for the pages in this folder (colours come from each page) */
 .form-card { max-width: 560px; margin-top: 2.5rem; }
 
 .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1.1rem; }
@@ -82,5 +82,5 @@ fieldset.field legend { padding: 0; margin-bottom: 0.4rem; }
   border-radius: 10px;
   font-weight: 600;
 }
-.status-msg.error { color: var(--danger); border: 1px solid var(--danger); background: rgba(248,113,113,.08); }
+.status-msg.error { color: var(--danger); border: 1px solid var(--danger); background: var(--danger-soft); }
 .status-msg.success { color: var(--accent-ink); border: 1px solid var(--accent); background: var(--accent-soft); }

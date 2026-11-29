@@ -7,7 +7,7 @@
   <title>Student Profile Editor | Week 13</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/forms.css">
   <style>
@@ -94,7 +94,7 @@
       border: 0; border-radius: 50%;
       cursor: pointer;
     }
-    .tag button:hover { background: rgba(45,212,191,.25); }
+    .tag button:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
     .tag button:focus-visible { outline: 2px solid var(--accent); }
     .field .tag-input {
       flex: 1; min-width: 140px; width: auto;
@@ -120,7 +120,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background:
-        radial-gradient(360px 180px at 100% 0%, rgba(45,212,191,.16), transparent 70%),
+        radial-gradient(360px 180px at 100% 0%, rgba(163,25,91,.10), transparent 70%),
         var(--surface);
       box-shadow: var(--shadow);
     }
@@ -131,7 +131,8 @@
       display: grid; place-items: center;
       border-radius: 50%;
       border: 2px solid var(--accent);
-      background: #1e4d6b;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
       font-weight: 800; font-size: 1.4rem;
       overflow: hidden;
     }
@@ -149,12 +150,30 @@
       color: var(--accent-ink);
     }
     .saved-at { display: block; margin-top: 0.6rem; }
+    /* ---- Theme: campus profile (soft blush, plum accents) ---- */
+    :root {
+      color-scheme: light;
+      --bg: #faf5f8; --surface: #ffffff; --surface-2: #fdf9fb;
+      --ink: #2a1530; --ink-2: #5a4560; --ink-3: #75617a; --line: #ecdde6;
+      --accent: #a3195b; --accent-hover: #86104a; --accent-ink: #a3195b; --accent-soft: #fbe7f1; --on-accent: #ffffff;
+      --warm: #c2410c; --warm-soft: #ffedd5; --on-warm: #ffffff;
+      --danger: #c81e1e; --danger-soft: #fdeaea;
+      --shadow: 0 1px 2px rgba(80,20,60,.05), 0 14px 34px -16px rgba(80,20,60,.25); --radius: 18px; --btn-radius: 999px;
+      --mono: "Roboto Mono", ui-monospace, monospace;
+      --font-body: "Outfit", system-ui, sans-serif;
+      --font-display: "Outfit", system-ui, sans-serif;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(520px 360px at 0% 0%, rgba(244,182,214,.45), transparent 70%),
+        radial-gradient(560px 380px at 100% 100%, rgba(196,181,253,.35), transparent 70%);
+    }
+    h1 { font-weight: 700; letter-spacing: -0.035em; }
+    .preview-card { border-top: 6px solid var(--accent); }
   </style>
 </head>
 <body>
-  <header class="container">
-    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
-  </header>
 
   <main class="container">
     <section class="hero">

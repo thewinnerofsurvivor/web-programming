@@ -7,34 +7,37 @@
   <title>ProductCard Challenge | Week 11</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
-    /* ---- Design tokens (match index.html) ---- */
+    /* ---- Theme: boutique catalogue (cream paper, terracotta) ---- */
     :root {
-      color-scheme: dark;
-      --bg:          #0d1b1e;
-      --surface:     rgba(18, 37, 42, 0.82);
-      --surface-2:   #183036;
-      --ink:         #eef6f4;
-      --ink-2:       #b4c8c4;
-      --ink-3:       #7f9893;
-      --line:        #22393e;
-      --accent:      #2dd4bf;
-      --accent-ink:  #5eead4;
-      --accent-soft: rgba(45, 212, 191, 0.12);
-      --warm:        #fb923c;
-      --warm-soft:   rgba(251, 146, 60, 0.12);
-      --star:        #fbbf24;
-      --shadow:      0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
-      --radius:      14px;
-      --mono:        "JetBrains Mono", ui-monospace, Consolas, monospace;
+      color-scheme: light;
+      --bg:          #f7f1e8;
+      --surface:     #fffcf7;
+      --surface-2:   #f1e8da;
+      --ink:         #2b1d14;
+      --ink-2:       #5e4b3c;
+      --ink-3:       #7d6857;
+      --line:        #e6dacb;
+      --accent:      #9a3412;
+      --accent-ink:  #9a3412;
+      --accent-soft: #fbe5d6;
+      --warm:        #b42318;
+      --warm-soft:   #fde4e1;
+      --star:        #d4930d;
+      --star-empty:  #e3d6c4;
+      --shadow:      0 1px 2px rgba(60,40,20,.06), 0 14px 30px -14px rgba(60,40,20,.25);
+      --radius:      4px;
+      --mono:        "DM Mono", ui-monospace, Consolas, monospace;
+      --font-body:   "DM Sans", system-ui, sans-serif;
+      --font-display: "Fraunces", Georgia, serif;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-body);
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.6;
@@ -48,27 +51,19 @@
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(600px 300px at 85% 10%, rgba(20,184,166,.25), transparent 70%),
-        radial-gradient(500px 260px at 10% 90%, rgba(234,88,12,.18), transparent 70%);
+        linear-gradient(90deg, transparent 0 calc(50% - 560px), rgba(154,52,18,.05) calc(50% - 560px) calc(50% - 559px), transparent 0),
+        radial-gradient(700px 320px at 90% -5%, rgba(212,147,13,.14), transparent 70%);
     }
 
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
-    main { padding-bottom: 5rem; }
+    main.container { padding-top: 3rem; padding-bottom: 5rem; }
 
-    .back {
-      display: inline-flex;
-      margin-top: 2rem;
-      color: var(--ink-3);
-      font-size: 0.875rem;
-      font-weight: 500;
-    }
-    .back:hover { color: var(--accent); }
 
     /* ---- Hero ---- */
-    .hero { padding: 2.25rem 0 0.5rem; }
+    .hero { padding: 1rem 0 0.5rem; }
 
     .kicker {
       font-family: var(--mono);
@@ -167,11 +162,11 @@
 
     .rating { display: flex; flex-direction: column; gap: 0.1rem; }
     .stars { color: var(--star); font-size: 1.05rem; letter-spacing: 0.08em; }
-    .stars .empty { color: #3b5157; }
+    .stars .empty { color: var(--star-empty); }
 
     /* Half star: gold left half over a grey star */
     .stars .half {
-      background: linear-gradient(90deg, var(--star) 50%, #3b5157 50%);
+      background: linear-gradient(90deg, var(--star) 50%, var(--star-empty) 50%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -198,12 +193,20 @@
       color: var(--ink-2);
       margin-top: 2rem;
     }
+    /* ---- Theme details ---- */
+    h1, .demo h2, .product-name { font-family: var(--font-display); }
+    h1 { font-weight: 600; letter-spacing: -0.02em; }
+    h1::after { content: ""; display: block; width: 64px; height: 3px; margin-top: 0.9rem; background: var(--accent); }
+    .demo h2 { font-weight: 600; font-style: italic; font-size: 1.35rem; }
+    .product-card { border-top: 3px solid var(--accent); }
+    .product-card:hover { box-shadow: 0 18px 36px -16px rgba(60,40,20,.35); }
+    .product-name { font-weight: 600; font-size: 1.2rem; }
+    .price { color: var(--accent); }
+    .tree li.parent { background: var(--accent-soft); }
+    .stock.in { background: #e2f0e3; color: #2f6b34; }
   </style>
 </head>
 <body>
-  <header class="container">
-    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
-  </header>
 
   <main class="container">
     <section class="hero">

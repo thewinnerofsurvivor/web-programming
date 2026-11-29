@@ -7,7 +7,7 @@
   <title>GitHub User Lookup | Week 12</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/base.css">
   <style>
     .lookup { max-width: 620px; margin-top: 2.5rem; }
@@ -51,7 +51,7 @@
       color: var(--ink-2);
     }
     .state.loading { display: flex; align-items: center; gap: 0.6rem; border-color: var(--warm); color: var(--warm); }
-    .state.error { border-style: solid; border-color: var(--danger); color: var(--danger); background: rgba(248,113,113,.08); }
+    .state.error { border-style: solid; border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
 
     .spinner {
       width: 16px; height: 16px;
@@ -89,12 +89,35 @@
     @media (max-width: 480px) {
       .user-card { flex-direction: column; align-items: flex-start; }
     }
+    /* ---- Theme: midnight search (navy, sky blue, centred layout) ---- */
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020; --surface: rgba(20,28,52,.85); --surface-2: #131b34;
+      --ink: #e8edff; --ink-2: #aab4d6; --ink-3: #7f8ab0; --line: #26304f;
+      --accent: #38bdf8; --accent-hover: #7dd3fc; --accent-ink: #7dd3fc; --accent-soft: rgba(56,189,248,.12); --on-accent: #04223a;
+      --warm: #facc15; --warm-soft: rgba(250,204,21,.12); --on-warm: #271f00;
+      --danger: #fb7185; --danger-soft: rgba(251,113,133,.1);
+      --shadow: 0 24px 60px -24px rgba(0,0,0,.75); --radius: 18px; --btn-radius: 12px;
+      --mono: "Source Code Pro", ui-monospace, monospace;
+      --font-body: "Lexend", system-ui, sans-serif;
+      --font-display: "Lexend", system-ui, sans-serif;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(900px 480px at 50% -12%, rgba(56,189,248,.20), transparent 70%),
+        radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.5px) 0 0 / 26px 26px;
+    }
+    .hero { text-align: center; }
+    .lead { margin-inline: auto; }
+    .lookup { margin-inline: auto; }
+    .examples { text-align: center; }
+    .search { border-radius: 999px; padding: 0.5rem; }
+    .search input { border-radius: 999px; padding-inline: 1.1rem; }
+    .search .btn { border-radius: 999px; }
   </style>
 </head>
 <body>
-  <header class="container">
-    <a class="back" href="../../index.html">&#8592; Back to course portfolio</a>
-  </header>
 
   <main class="container">
     <section class="hero">
