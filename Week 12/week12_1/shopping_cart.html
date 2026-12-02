@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Week 12 homework: an interactive React shopping cart with add/remove, quantity controls and totals computed from useState.">
+  <meta name="description" content="Week 12 homework: an interactive React shopping cart where every product has a quantity counter that cannot go below 0, with totals calculated from quantity × price.">
   <title>Interactive Shopping Cart | Week 12</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,9 +54,32 @@
     .product h3 { margin: 0; font-size: 1.02rem; line-height: 1.3; }
     .product .price { margin: 0 0 0.5rem; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
 
-    .product-actions { display: flex; gap: 0.5rem; margin-top: auto; }
-    .product-actions .btn { padding: 0.5rem 0.8rem; font-size: 0.85rem; }
-    .product-actions .btn.primary { flex: 1; }
+    /* Per-product quantity counter: − qty + and the line total */
+    .product-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+    .stepper { display: flex; align-items: center; gap: 0.4rem; }
+    .stepper .btn { width: 36px; height: 36px; padding: 0; font-size: 1.1rem; line-height: 1; }
+    .stepper-value {
+      min-width: 2ch;
+      text-align: center;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .product-line-total {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-ink);
+      text-align: right;
+    }
+    .product:not(.in-cart) .product-line-total { font-weight: 500; color: var(--ink-3); }
+    .max-note { margin: 0.4rem 0 0; font-size: 0.78rem; color: var(--warm); }
 
     /* ---- Cart sidebar ---- */
     .cart { position: sticky; top: 1.25rem; }
@@ -165,12 +188,13 @@
       <p class="kicker">Week 12 &middot; Monday &middot; Homework</p>
       <h1>Interactive Shopping Cart</h1>
       <p class="lead">
-        <code>ShoppingCart</code> owns one piece of state, an array of cart items, and lifts it above
-        its two children. <code>ProductList</code> adds and removes items through callbacks;
-        <code>CartPanel</code> shows quantities and a total that is computed from state on every render.
+        <code>ShoppingCart</code> owns one piece of state, a quantity for each product, and lifts it
+        above its two children. Every product has its own <strong>&minus; / +</strong> counter that
+        can never go below 0. <code>CartPanel</code> lists what is in the cart, and every total is
+        calculated from <code>quantity &times; price</code> on each render.
       </p>
       <ul class="tree" aria-label="Component tree">
-        <li class="parent">ShoppingCart (state: cart)</li>
+        <li class="parent">ShoppingCart (state: quantities)</li>
         <li>ProductList &rarr; ProductCard</li>
         <li>CartPanel &rarr; CartItem</li>
       </ul>

@@ -1,57 +1,51 @@
 // ShoppingCart: the common parent of ProductList and CartPanel.
 //
-// State is LIFTED here because both children need the same cart:
-//   ProductList  shows "Add another (2)" and triggers adds/removes
-//   CartPanel    lists the items, edits quantities and shows the total
+// State is LIFTED here because both children need the same quantities:
+//   ProductList  every product card has its own − qty + counter
+//   CartPanel    lists what is in the cart, edits quantities, shows the total
 // Data flows down as props; events flow up through the callbacks below.
 //
-// Every update builds a NEW array with spread / map / filter, never push or
-// splice, and uses the functional form (prev => ...) so rapid clicks are safe.
+// The only cart state is a quantity per product id: { 1: 0, 2: 3, ... }.
+// Product details (name, price, image) are never copied into state. The cart
+// list and every total are DERIVED from quantity × price on each render, so
+// nothing is stored twice and nothing can go out of sync.
+//
+// Quantities are clamped between 0 and MAX_QTY, so they can never go below 0.
+// Every update builds a NEW object with spread and uses the functional form
+// (prev => ...) so rapid clicks are safe.
+const emptyQuantities = (products) =>
+  Object.fromEntries(products.map((product) => [product.id, 0]));
+
+const clampQty = (qty) => Math.min(MAX_QTY, Math.max(0, qty));
+
 function ShoppingCart({ products }) {
-  // Array of cart items: { id, name, price, image, qty }
-  const [cart, setCart] = React.useState([]);
+  const [quantities, setQuantities] = React.useState(() => emptyQuantities(products));
   // Message shown after checkout (null when there is none)
   const [order, setOrder] = React.useState(null);
 
-  // ADD: bump qty if already in the cart, otherwise append with qty 1
-  function addToCart(product) {
-    setOrder(null);
-    setCart((prev) =>
-      prev.some((item) => item.id === product.id)
-        ? prev.map((item) =>
-            item.id === product.id
-              ? { ...item, qty: Math.min(item.qty + 1, MAX_QTY) }
-              : item
-          )
-        : [...prev, { ...product, qty: 1 }]
-    );
-  }
-
-  // REMOVE: filter returns a new array without that product
-  function removeFromCart(id) {
-    setCart((prev) => prev.filter((item) => item.id !== id));
-  }
-
-  // QUANTITY: map to a new array; anything that drops to 0 is filtered out
+  // − / + anywhere on the page: change one product's quantity by delta
   function changeQty(id, delta) {
-    setCart((prev) =>
-      prev
-        .map((item) =>
-          item.id === id
-            ? { ...item, qty: Math.min(item.qty + delta, MAX_QTY) }
-            : item
-        )
-        .filter((item) => item.qty > 0)
-    );
+    if (delta > 0) setOrder(null);
+    setQuantities((prev) => ({ ...prev, [id]: clampQty(prev[id] + delta) }));
+  }
+
+  // Remove: set that product's quantity back to 0
+  function removeFromCart(id) {
+    setQuantities((prev) => ({ ...prev, [id]: 0 }));
   }
 
   function clearCart() {
-    setCart([]);
+    setQuantities(emptyQuantities(products));
   }
+
+  // DERIVED: the cart is every product with a quantity above 0
+  const cart = products
+    .filter((product) => quantities[product.id] > 0)
+    .map((product) => ({ ...product, qty: quantities[product.id] }));
 
   function checkout(total, itemCount) {
     setOrder({ total, itemCount });
-    setCart([]);
+    clearCart();
   }
 
   return (
@@ -67,9 +61,9 @@ function ShoppingCart({ products }) {
       <div className="shop">
         <ProductList
           products={products}
-          cart={cart}
-          onAdd={addToCart}
-          onRemove={removeFromCart}
+          quantities={quantities}
+          onIncrease={(id) => changeQty(id, +1)}
+          onDecrease={(id) => changeQty(id, -1)}
         />
         <CartPanel
           cart={cart}

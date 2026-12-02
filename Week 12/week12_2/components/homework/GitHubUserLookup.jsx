@@ -1,4 +1,4 @@
-// GitHubUserLookup: Week 12 Friday practice (originally the code challenge).
+// GitHubUserLookup: Week 12 Friday homework.
 //
 // State
 //   input   what is typed in the box (changes on every keystroke)
