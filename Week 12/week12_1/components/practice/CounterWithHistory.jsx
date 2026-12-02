@@ -1,4 +1,4 @@
-// CounterWithHistory: the Week 12 Monday code challenge.
+// CounterWithHistory: Week 12 Monday practice (originally the code challenge).
 //
 // Two state variables, as the hint suggests:
 //   count   the current number
