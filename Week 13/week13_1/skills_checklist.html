@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 13 Monday practice exercise 3: six controlled skill checkboxes with a live selected count and a warning when more than three are picked.">
+  <title>Skills Checklist with Counter | Week 13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/forms.css">
+  <style>
+    .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    @media (max-width: 520px) { .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .choice.skill { justify-content: flex-start; padding: 0.75rem 0.9rem; font-weight: 600; }
+    .choice.skill input { width: 18px; height: 18px; }
+
+    /* Live counter + slots */
+    .skill-counter {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .skill-counter.full { border-color: var(--accent); background: var(--accent-soft); }
+    .skill-counter.over { border-color: var(--danger); background: var(--danger-soft); }
+    .skill-count { margin: 0; font-family: var(--mono); font-size: 0.95rem; }
+    .skill-count strong { font-size: 1.2rem; }
+    .over .skill-count { color: var(--danger); }
+    .slots { display: flex; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+    .slots li { width: 26px; height: 10px; border-radius: 999px; background: var(--line); transition: background 0.2s; }
+    .slots li.filled { background: var(--accent); }
+    .slots li.extra { background: var(--danger); }
+
+    .picked { margin-top: 1.25rem; }
+    .picked .field-hint { display: block; margin-bottom: 0.5rem; }
+    .picked-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem; padding: 0; list-style: none; }
+    .picked-list li {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-family: var(--mono); font-size: 0.82rem;
+      background: var(--accent-soft); color: var(--accent-ink);
+    }
+    .picked-list li.extra { background: var(--danger-soft); color: var(--danger); text-decoration: line-through; }
+
+    /* ---- Theme: skill badges (warm sand, indigo accent) ---- */
+    :root {
+      color-scheme: light;
+      --bg: #faf7f2; --surface: #ffffff; --surface-2: #fbf9f5;
+      --ink: #1e1b3a; --ink-2: #4b4766; --ink-3: #6f6a8a; --line: #e7e1d6;
+      --accent: #4f46e5; --accent-hover: #4338ca; --accent-ink: #4338ca; --accent-soft: #ecebfe; --on-accent: #ffffff;
+      --warm: #d97706; --warm-soft: #fef3c7; --on-warm: #ffffff;
+      --danger: #be123c; --danger-soft: #ffe4ea;
+      --shadow: 0 1px 2px rgba(30,27,58,.05), 0 20px 40px -24px rgba(30,27,58,.3); --radius: 20px; --btn-radius: 999px;
+      --mono: "Fira Code", ui-monospace, monospace;
+      --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(560px 380px at 100% 0%, rgba(79,70,229,.12), transparent 70%),
+        radial-gradient(520px 360px at 0% 100%, rgba(217,119,6,.10), transparent 70%);
+    }
+    .container { max-width: 760px; }
+    h1 { font-weight: 800; letter-spacing: -0.04em; }
+    .form-card { max-width: none; }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 13 &middot; Monday &middot; Practice Exercise 3</p>
+      <h1>Skills Checklist with Counter</h1>
+      <p class="lead">
+        Six <strong>controlled</strong> checkboxes: each uses <code>checked={selected.includes(skill)}</code>,
+        and <code>e.target.checked</code> tells <code>toggle()</code> whether to add or remove the skill.
+        The count updates live, and picking more than 3 shows a warning and marks the extra picks.
+      </p>
+      <ul class="tree" aria-label="Component tree">
+        <li class="parent">SkillsChecklist (state: selected)</li>
+        <li>toggle(skill, checked)</li>
+      </ul>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" src="components/practice/SkillsChecklist.jsx"></script>
+</body>
+</html>

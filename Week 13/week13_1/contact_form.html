@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 13 Monday practice exercise 2: a React contact form with Name, Email and Message, validated on submit, with a thank-you message and reset.">
+  <title>Contact Form with Validation | Week 13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/forms.css">
+  <style>
+    .thank-you { margin-top: 0; margin-bottom: 1.25rem; }
+    .thank-you::before { content: "✓ "; }
+    .form-card > .status-msg.error { margin-top: 0; margin-bottom: 1.25rem; }
+
+    /* ---- Theme: midnight mail (deep navy, sky-blue accent) ---- */
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220; --surface: #111a2e; --surface-2: #17223a;
+      --ink: #e8eefb; --ink-2: #b4c0d9; --ink-3: #8593b1; --line: #26334f;
+      --accent: #38bdf8; --accent-hover: #7dd3fc; --accent-ink: #7dd3fc; --accent-soft: rgba(56,189,248,.12); --on-accent: #04202f;
+      --warm: #fbbf24; --warm-soft: rgba(251,191,36,.12); --on-warm: #2a1d00;
+      --danger: #fb7185; --danger-soft: rgba(251,113,133,.1);
+      --shadow: 0 30px 70px -30px rgba(0,0,0,.9); --radius: 18px; --btn-radius: 10px;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --font-body: "Manrope", system-ui, sans-serif;
+      --font-display: "Manrope", system-ui, sans-serif;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(640px 420px at 0% 0%, rgba(56,189,248,.16), transparent 70%),
+        radial-gradient(520px 380px at 100% 100%, rgba(129,140,248,.14), transparent 70%);
+    }
+    .container { max-width: 760px; }
+    h1 { font-weight: 800; letter-spacing: -0.04em; }
+    .form-card { max-width: none; }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 13 &middot; Monday &middot; Practice Exercise 2</p>
+      <h1>Contact Form with Validation</h1>
+      <p class="lead">
+        Name, Email and Message share <strong>one</strong> <code>form</code> object and <strong>one</strong>
+        <code>handleChange</code> using <code>[e.target.name]</code>. Submitting calls
+        <code>e.preventDefault()</code>, then <code>validateContact()</code> returns an errors object; each
+        error appears next to its field and clears as you type. A valid submit shows a thank-you message
+        and <strong>resets</strong> the form.
+      </p>
+      <ul class="tree" aria-label="Component tree">
+        <li class="parent">ContactForm (state: form, errors, sentName)</li>
+        <li>Field</li>
+        <li>validateContact()</li>
+      </ul>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" src="components/shared/Field.jsx"></script>
+  <script type="text/babel" src="components/practice/ContactForm.jsx"></script>
+</body>
+</html>
