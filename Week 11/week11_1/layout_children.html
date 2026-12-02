@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 11 exercise: a reusable Card component that wraps any content passed as props.children.">
+  <title>Layout with props.children | Week 11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/site-theme.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .container { max-width: 760px; }
+    #root { margin-top: 2rem; }
+    .card-stack { max-width: 560px; }
+    .content-card {
+      margin-bottom: 1rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .content-card-title { margin: 0 0 0.6rem; font-size: 1.05rem; }
+    .content-card ul, .content-card p { margin: 0; color: var(--ink-2); }
+    .content-card ul { padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 11 &middot; Friday &middot; Exercise 3</p>
+      <h1>Layout with props.children</h1>
+      <p class="lead"><code>Card</code> draws the box and the title. Whatever sits between <code>&lt;Card&gt;</code> and <code>&lt;/Card&gt;</code> arrives as <code>children</code>, so one component wraps a list in one place and a paragraph in another.</p>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" src="components/practice/Card.jsx"></script>
+</body>
+</html>

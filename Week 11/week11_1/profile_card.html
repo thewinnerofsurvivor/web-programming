@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 11 exercise: a ProfileCard component with name, role, email and an optional avatarUrl prop with a default.">
+  <title>ProfileCard Component | Week 11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/site-theme.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .container { max-width: 760px; }
+    #root { margin-top: 2rem; }
+    .profile-card { max-width: 300px; text-align: center; }
+    .avatar { display: block; margin: 0 auto 0.9rem; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+    .profile-name { margin: 0; font-size: 1.3rem; }
+    .profile-role { margin: 0.15rem 0 0.75rem; color: var(--ink-2); }
+    .profile-email { font-family: var(--mono); font-size: 0.85rem; color: var(--accent-ink); overflow-wrap: anywhere; }
+    .profile-email:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 11 &middot; Friday &middot; Exercise 1</p>
+      <h1>ProfileCard component</h1>
+      <p class="lead">Four props: <code>name</code>, <code>role</code>, <code>email</code> and an optional <code>avatarUrl</code>. No avatar is passed here, so the default from the destructuring is used.</p>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" src="components/practice/ProfileCard.jsx"></script>
+</body>
+</html>
