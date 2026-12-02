@@ -1,6 +1,7 @@
 /* Shared layout for the pages in this folder.
-   Colours and fonts are NOT set here: each page defines its own theme
-   tokens (--bg, --ink, --accent, --font-body, ...) in its own <style>. */
+   Colours and fonts are NOT set here: they come from the site theme
+   (../../styles/site-theme.css, the index.html look), which each page
+   loads before this file. */
 
 * { box-sizing: border-box; }
 

@@ -7,32 +7,9 @@
   <title>ProductCard Challenge | Week 11</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/site-theme.css">
   <style>
-    /* ---- Theme: boutique catalogue (cream paper, terracotta) ---- */
-    :root {
-      color-scheme: light;
-      --bg:          #f7f1e8;
-      --surface:     #fffcf7;
-      --surface-2:   #f1e8da;
-      --ink:         #2b1d14;
-      --ink-2:       #5e4b3c;
-      --ink-3:       #7d6857;
-      --line:        #e6dacb;
-      --accent:      #9a3412;
-      --accent-ink:  #9a3412;
-      --accent-soft: #fbe5d6;
-      --warm:        #b42318;
-      --warm-soft:   #fde4e1;
-      --star:        #d4930d;
-      --star-empty:  #e3d6c4;
-      --shadow:      0 1px 2px rgba(60,40,20,.06), 0 14px 30px -14px rgba(60,40,20,.25);
-      --radius:      4px;
-      --mono:        "DM Mono", ui-monospace, Consolas, monospace;
-      --font-body:   "DM Sans", system-ui, sans-serif;
-      --font-display: "Fraunces", Georgia, serif;
-    }
-
     * { box-sizing: border-box; }
 
     body {
@@ -42,17 +19,6 @@
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, transparent 0 calc(50% - 560px), rgba(154,52,18,.05) calc(50% - 560px) calc(50% - 559px), transparent 0),
-        radial-gradient(700px 320px at 90% -5%, rgba(212,147,13,.14), transparent 70%);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -193,17 +159,6 @@
       color: var(--ink-2);
       margin-top: 2rem;
     }
-    /* ---- Theme details ---- */
-    h1, .demo h2, .product-name { font-family: var(--font-display); }
-    h1 { font-weight: 600; letter-spacing: -0.02em; }
-    h1::after { content: ""; display: block; width: 64px; height: 3px; margin-top: 0.9rem; background: var(--accent); }
-    .demo h2 { font-weight: 600; font-style: italic; font-size: 1.35rem; }
-    .product-card { border-top: 3px solid var(--accent); }
-    .product-card:hover { box-shadow: 0 18px 36px -16px rgba(60,40,20,.35); }
-    .product-name { font-weight: 600; font-size: 1.2rem; }
-    .price { color: var(--accent); }
-    .tree li.parent { background: var(--accent-soft); }
-    .stock.in { background: #e2f0e3; color: #2f6b34; }
   </style>
 </head>
 <body>

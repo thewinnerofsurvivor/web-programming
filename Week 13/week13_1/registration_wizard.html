@@ -7,7 +7,8 @@
   <title>Multi-Step Registration | Week 13</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/site-theme.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/forms.css">
   <style>
@@ -51,29 +52,9 @@
     .done h2 { margin: 0 0 0.75rem; font-size: 1.5rem; }
     .done h2:focus { outline: none; }
     .done p { color: var(--ink-2); }
-    /* ---- Theme: sign-up flow (charcoal, ember orange, narrow column) ---- */
-    :root {
-      color-scheme: dark;
-      --bg: #14110f; --surface: #1d1915; --surface-2: #26211c;
-      --ink: #f6efe8; --ink-2: #c9bdb0; --ink-3: #9a8e81; --line: #3a322a;
-      --accent: #ff7a2f; --accent-hover: #ff9a5c; --accent-ink: #ffa86e; --accent-soft: rgba(255,122,47,.13); --on-accent: #2a1000;
-      --warm: #facc15; --warm-soft: rgba(250,204,21,.12); --on-warm: #261d00;
-      --danger: #ff6b6b; --danger-soft: rgba(255,107,107,.1);
-      --shadow: 0 28px 64px -28px rgba(0,0,0,.85); --radius: 22px; --btn-radius: 12px;
-      --mono: "Red Hat Mono", ui-monospace, monospace;
-      --font-body: "Bricolage Grotesque", system-ui, sans-serif;
-      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(700px 420px at 100% 0, rgba(255,122,47,.20), transparent 70%),
-        radial-gradient(500px 360px at 0 100%, rgba(250,204,21,.08), transparent 70%);
-    }
+    /* Narrow column for a sign-up flow */
     .container { max-width: 760px; }
-    h1 { font-weight: 800; letter-spacing: -0.045em; }
     .form-card { max-width: none; }
-    .steps-bar li.done { background: linear-gradient(90deg, var(--accent), var(--warm)); }
   </style>
 </head>
 <body>
