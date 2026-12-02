@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Week 12 practice exercise: show and hide a paragraph with a boolean useState value.">
+  <title>Toggle Visibility | Week 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/site-theme.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .container { max-width: 760px; }
+    #root { margin-top: 2rem; }
+    .toggle-card { max-width: 560px; }
+    .card-title { margin: 0 0 0.25rem; font-size: 1.3rem; }
+    .card-sub { margin: 0 0 1.1rem; color: var(--ink-2); }
+    .details {
+      margin: 1.1rem 0 0;
+      padding: 0.9rem 1rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--ink-2);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Week 12 &middot; Monday &middot; Practice Exercise 1</p>
+      <h1>Toggle visibility</h1>
+      <p class="lead">One boolean in state decides whether the details are shown. The button flips it with <code>prev =&gt; !prev</code>.</p>
+    </section>
+
+    <div id="root">
+      <p class="notice">
+        Loading components&hellip; If this message stays, open the page through a web server
+        (for example VS Code Live Server or GitHub Pages). Browsers block loading <code>.jsx</code>
+        files straight from <code>file://</code>.
+      </p>
+    </div>
+  </main>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" src="components/practice/ToggleDetail.jsx"></script>
+</body>
+</html>
