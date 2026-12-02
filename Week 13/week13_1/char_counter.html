@@ -3,63 +3,152 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Week 13 Monday practice exercise 1: a controlled textarea with a live 200-character counter that locks when the limit is reached.">
+  <meta name="description" content="A personal bio writing space with a live 200-character limit.">
   <title>Live Character Counter | Week 13</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/forms.css">
   <style>
-    .field textarea { min-height: 9rem; line-height: 1.55; }
+    :root {
+      color-scheme: light;
+      --ink: #252a31;
+      --muted: #68717d;
+      --line: #d9dee5;
+      --accent: #3569c8;
+      --danger: #b42332;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: #f7f8fa;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(100% - 40px, 720px);
+      margin: 0 auto;
+      padding: 56px 0 72px;
+    }
+
+    .kicker {
+      margin: 0 0 0.6rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      line-height: 1.2;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .lead {
+      max-width: 62ch;
+      margin: 1rem 0 0;
+      color: var(--muted);
+    }
+
+    #root { margin-top: 2rem; }
+
+    .panel.form-card {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field-label { font-weight: 650; }
+    .field-hint { color: var(--muted); font-size: 0.85rem; }
+
+    .field textarea {
+      width: 100%;
+      min-height: 11rem;
+      margin-top: 0.3rem;
+      padding: 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      resize: vertical;
+    }
+
+    .field textarea:focus-visible { border-color: var(--accent); outline: 2px solid #dce7fb; }
+    .field textarea::placeholder { color: #8a929d; }
+
     .field textarea:disabled {
       cursor: not-allowed;
-      color: var(--ink-2);
-      background: var(--surface-2);
+      color: var(--muted);
+      background: #f1f2f4;
       border-style: dashed;
       border-color: var(--danger);
     }
 
-    /* Progress meter under the textarea */
-    .meter { height: 6px; margin-top: 0.35rem; border-radius: 999px; background: var(--line); overflow: hidden; }
-    .meter span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width 0.12s linear, background 0.2s; }
-    .meter.near span { background: var(--warm); }
-    .meter.full span { background: var(--danger); }
+    .meter {
+      height: 4px;
+      margin-top: 0.25rem;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #e7e9ed;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      transition: width 120ms linear;
+    }
+
+    .meter.near span, .meter.full span { background: var(--danger); }
 
     .count-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-    .count, .remaining { margin: 0; font-family: var(--mono); font-size: 0.85rem; }
-    .count { font-weight: 700; }
-    .count.ok { color: var(--ink-3); }
-    .count.near { color: var(--warm); }
-    .count.full { color: var(--danger); }
-    .remaining { color: var(--ink-3); }
+    .count, .remaining { margin: 0; font-size: 0.85rem; }
+    .count { color: var(--muted); font-weight: 650; }
+    .count.near, .count.full { color: var(--danger); }
+    .remaining { color: var(--muted); }
 
-    .limit-msg { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0; }
-    .limit-msg .form-actions { margin-top: 0; }
+    .limit-msg {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding: 0.8rem;
+      border: 1px solid #f0c4c9;
+      border-radius: 6px;
+      background: #fff6f6;
+      color: var(--danger);
+    }
 
-    /* ---- Theme: typewriter notebook (paper white, navy ink, teal accent) ---- */
-    :root {
-      color-scheme: light;
-      --bg: #f4f6f8; --surface: #ffffff; --surface-2: #f8fafb;
-      --ink: #102a43; --ink-2: #3e5468; --ink-3: #627d93; --line: #d9e2ea;
-      --accent: #0f766e; --accent-hover: #0b5d57; --accent-ink: #0f766e; --accent-soft: #dff4f1; --on-accent: #ffffff;
-      --warm: #b45309; --warm-soft: #fef3c7; --on-warm: #ffffff;
-      --danger: #c2262e; --danger-soft: #fdecec;
-      --shadow: 0 1px 2px rgba(16,42,67,.06), 0 18px 40px -22px rgba(16,42,67,.35); --radius: 14px; --btn-radius: 8px;
-      --mono: "JetBrains Mono", ui-monospace, monospace;
-      --font-body: "Space Grotesk", system-ui, sans-serif;
-      --font-display: "Space Grotesk", system-ui, sans-serif;
+    .form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+
+    .btn {
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(15,118,110,.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15,118,110,.06) 1px, transparent 1px);
-      background-size: 28px 28px;
+
+    .btn:hover { background: #2857a8; }
+    .btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn.ghost:hover { background: #f1f3f6; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, 720px); padding-top: 40px; }
+      .count-row { align-items: flex-start; flex-direction: column; gap: 0.2rem; }
+      .panel.form-card { padding: 1rem; }
     }
-    .container { max-width: 760px; }
-    h1 { font-weight: 700; letter-spacing: -0.04em; }
-    .form-card { max-width: none; border-top: 5px solid var(--accent); }
   </style>
 </head>
 <body>
@@ -67,17 +156,10 @@
   <main class="container">
     <section class="hero">
       <p class="kicker">Week 13 &middot; Monday &middot; Practice Exercise 1</p>
-      <h1>Live Character Counter</h1>
+      <h1>Live <span>Character</span> Counter</h1>
       <p class="lead">
-        A <strong>controlled</strong> <code>&lt;textarea&gt;</code>: its <code>value</code> comes from state
-        and every keystroke goes through <code>onChange</code>. The <code>X / 200</code> count updates live,
-        turns amber under 20 characters left, and at 200 the textarea becomes <code>disabled</code>.
-        <em>Delete last word</em> or <em>Clear</em> unlocks it, and <code>useRef</code> puts the cursor back.
+        Write a short bio. Your counter updates as you type, up to 200 characters.
       </p>
-      <ul class="tree" aria-label="Component tree">
-        <li class="parent">BioField (state: bio)</li>
-        <li>useRef (textarea)</li>
-      </ul>
     </section>
 
     <div id="root">

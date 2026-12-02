@@ -16,12 +16,11 @@ function SkillsChecklist() {
   };
 
   const over = selected.length > SKILL_LIMIT;
-  const status = over ? "over" : selected.length === SKILL_LIMIT ? "full" : "ok";
 
   return (
     <div className="panel form-card">
       <fieldset className="field">
-        <legend className="field-label">Pick your top skills (at most {SKILL_LIMIT})</legend>
+        <legend className="field-label">Programming skills</legend>
         <div className="skill-grid">
           {SKILLS.map((skill) => (
             <label key={skill} className="choice skill">
@@ -36,35 +35,22 @@ function SkillsChecklist() {
         </div>
       </fieldset>
 
-      <div className={`skill-counter ${status}`}>
+      <div className="skill-counter">
         <p className="skill-count" aria-live="polite">
           Selected: <strong>{selected.length}</strong> / {SKILL_LIMIT}
         </p>
-        <ol className="slots" aria-hidden="true">
-          {Array.from({ length: Math.max(SKILL_LIMIT, selected.length) }, (_, i) => (
-            <li key={i} className={i < selected.length ? (i >= SKILL_LIMIT ? "extra" : "filled") : ""} />
-          ))}
-        </ol>
       </div>
 
       {over && (
         <p className="status-msg error" role="alert">
-          Please select at most {SKILL_LIMIT} skills. Untick {selected.length - SKILL_LIMIT} to continue.
+          Please select at most {SKILL_LIMIT} skills.
         </p>
       )}
 
       {selected.length > 0 && (
-        <div className="picked">
-          <p className="field-hint">Your picks, in the order you chose them:</p>
-          <ul className="picked-list">
-            {selected.map((skill, i) => (
-              <li key={skill} className={i >= SKILL_LIMIT ? "extra" : ""}>{skill}</li>
-            ))}
-          </ul>
-          <div className="form-actions">
-            <button type="button" className="btn ghost" onClick={() => setSelected([])}>Clear all</button>
-          </div>
-        </div>
+        <button type="button" className="btn ghost" onClick={() => setSelected([])}>
+          Clear selection
+        </button>
       )}
     </div>
   );

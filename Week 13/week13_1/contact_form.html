@@ -3,40 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Week 13 Monday practice exercise 2: a React contact form with Name, Email and Message, validated on submit, with a thank-you message and reset.">
+  <meta name="description" content="A simple contact form with name, email and message validation.">
   <title>Contact Form with Validation | Week 13</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/forms.css">
   <style>
-    .thank-you { margin-top: 0; margin-bottom: 1.25rem; }
-    .thank-you::before { content: "✓ "; }
-    .form-card > .status-msg.error { margin-top: 0; margin-bottom: 1.25rem; }
-
-    /* ---- Theme: midnight mail (deep navy, sky-blue accent) ---- */
     :root {
-      color-scheme: dark;
-      --bg: #0b1220; --surface: #111a2e; --surface-2: #17223a;
-      --ink: #e8eefb; --ink-2: #b4c0d9; --ink-3: #8593b1; --line: #26334f;
-      --accent: #38bdf8; --accent-hover: #7dd3fc; --accent-ink: #7dd3fc; --accent-soft: rgba(56,189,248,.12); --on-accent: #04202f;
-      --warm: #fbbf24; --warm-soft: rgba(251,191,36,.12); --on-warm: #2a1d00;
-      --danger: #fb7185; --danger-soft: rgba(251,113,133,.1);
-      --shadow: 0 30px 70px -30px rgba(0,0,0,.9); --radius: 18px; --btn-radius: 10px;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
-      --font-body: "Manrope", system-ui, sans-serif;
-      --font-display: "Manrope", system-ui, sans-serif;
+      color-scheme: light;
+      --ink: #252a31;
+      --muted: #68717d;
+      --line: #d9dee5;
+      --accent: #3569c8;
+      --danger: #b42332;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(640px 420px at 0% 0%, rgba(56,189,248,.16), transparent 70%),
-        radial-gradient(520px 380px at 100% 100%, rgba(129,140,248,.14), transparent 70%);
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: #f7f8fa;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
     }
-    .container { max-width: 760px; }
-    h1 { font-weight: 800; letter-spacing: -0.04em; }
-    .form-card { max-width: none; }
+
+    .container {
+      width: min(100% - 40px, 680px);
+      margin: 0 auto;
+      padding: 56px 0 72px;
+    }
+
+    .kicker {
+      margin: 0 0 0.6rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.2; }
+
+    .lead {
+      max-width: 55ch;
+      margin: 1rem 0 0;
+      color: var(--muted);
+    }
+
+    #root { margin-top: 2rem; }
+
+    .panel.form-card {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.1rem; }
+    .field-label { font-size: 0.95rem; font-weight: 650; }
+    .req { margin-left: 0.15rem; color: var(--accent); }
+    .field-hint { color: var(--muted); font-size: 0.85rem; }
+
+    .field input, .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .field textarea { min-height: 8rem; resize: vertical; }
+    .field input:focus-visible, .field textarea:focus-visible { border-color: var(--accent); outline: 2px solid #dce7fb; }
+    .field [aria-invalid="true"] { border-color: var(--danger); }
+
+    .field-error { margin: 0; color: var(--danger); font-size: 0.85rem; }
+
+    .status-msg {
+      margin: 0 0 1.1rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .status-msg.error { border: 1px solid #f0c4c9; background: #fff6f6; color: var(--danger); }
+    .status-msg.success { border: 1px solid #b9d8c2; background: #f3fbf5; color: #236239; }
+    .thank-you { margin-bottom: 1.25rem; }
+
+    .form-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+
+    .btn {
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #2857a8; }
+    .btn.ghost:hover { background: #f1f3f6; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, 680px); padding-top: 40px; }
+      .panel.form-card { padding: 1rem; }
+    }
   </style>
 </head>
 <body>
@@ -44,19 +118,8 @@
   <main class="container">
     <section class="hero">
       <p class="kicker">Week 13 &middot; Monday &middot; Practice Exercise 2</p>
-      <h1>Contact Form with Validation</h1>
-      <p class="lead">
-        Name, Email and Message share <strong>one</strong> <code>form</code> object and <strong>one</strong>
-        <code>handleChange</code> using <code>[e.target.name]</code>. Submitting calls
-        <code>e.preventDefault()</code>, then <code>validateContact()</code> returns an errors object; each
-        error appears next to its field and clears as you type. A valid submit shows a thank-you message
-        and <strong>resets</strong> the form.
-      </p>
-      <ul class="tree" aria-label="Component tree">
-        <li class="parent">ContactForm (state: form, errors, sentName)</li>
-        <li>Field</li>
-        <li>validateContact()</li>
-      </ul>
+      <h1>Get in touch</h1>
+      <p class="lead">Send a message and we'll get back to you.</p>
     </section>
 
     <div id="root">

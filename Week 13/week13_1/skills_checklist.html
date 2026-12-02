@@ -3,71 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Week 13 Monday practice exercise 3: six controlled skill checkboxes with a live selected count and a warning when more than three are picked.">
+  <meta name="description" content="Choose programming skills and see the selected count update live.">
   <title>Skills Checklist with Counter | Week 13</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/forms.css">
   <style>
-    .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-    @media (max-width: 520px) { .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .choice.skill { justify-content: flex-start; padding: 0.75rem 0.9rem; font-weight: 600; }
-    .choice.skill input { width: 18px; height: 18px; }
-
-    /* Live counter + slots */
-    .skill-counter {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      padding: 0.9rem 1.1rem;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .skill-counter.full { border-color: var(--accent); background: var(--accent-soft); }
-    .skill-counter.over { border-color: var(--danger); background: var(--danger-soft); }
-    .skill-count { margin: 0; font-family: var(--mono); font-size: 0.95rem; }
-    .skill-count strong { font-size: 1.2rem; }
-    .over .skill-count { color: var(--danger); }
-    .slots { display: flex; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
-    .slots li { width: 26px; height: 10px; border-radius: 999px; background: var(--line); transition: background 0.2s; }
-    .slots li.filled { background: var(--accent); }
-    .slots li.extra { background: var(--danger); }
-
-    .picked { margin-top: 1.25rem; }
-    .picked .field-hint { display: block; margin-bottom: 0.5rem; }
-    .picked-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem; padding: 0; list-style: none; }
-    .picked-list li {
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      font-family: var(--mono); font-size: 0.82rem;
-      background: var(--accent-soft); color: var(--accent-ink);
-    }
-    .picked-list li.extra { background: var(--danger-soft); color: var(--danger); text-decoration: line-through; }
-
-    /* ---- Theme: skill badges (warm sand, indigo accent) ---- */
     :root {
       color-scheme: light;
-      --bg: #faf7f2; --surface: #ffffff; --surface-2: #fbf9f5;
-      --ink: #1e1b3a; --ink-2: #4b4766; --ink-3: #6f6a8a; --line: #e7e1d6;
-      --accent: #4f46e5; --accent-hover: #4338ca; --accent-ink: #4338ca; --accent-soft: #ecebfe; --on-accent: #ffffff;
-      --warm: #d97706; --warm-soft: #fef3c7; --on-warm: #ffffff;
-      --danger: #be123c; --danger-soft: #ffe4ea;
-      --shadow: 0 1px 2px rgba(30,27,58,.05), 0 20px 40px -24px rgba(30,27,58,.3); --radius: 20px; --btn-radius: 999px;
-      --mono: "Fira Code", ui-monospace, monospace;
-      --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
-      --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+      --ink: #252a31;
+      --muted: #68717d;
+      --line: #d9dee5;
+      --accent: #3569c8;
+      --danger: #b42332;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(560px 380px at 100% 0%, rgba(79,70,229,.12), transparent 70%),
-        radial-gradient(520px 360px at 0% 100%, rgba(217,119,6,.10), transparent 70%);
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: #f7f8fa;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
     }
-    .container { max-width: 760px; }
-    h1 { font-weight: 800; letter-spacing: -0.04em; }
-    .form-card { max-width: none; }
+
+    .container {
+      width: min(100% - 40px, 680px);
+      margin: 0 auto;
+      padding: 56px 0 72px;
+    }
+
+    .kicker {
+      margin: 0 0 0.6rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.2; }
+
+    .lead { margin: 1rem 0 0; color: var(--muted); }
+    #root { margin-top: 2rem; }
+
+    .panel.form-card {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .field { margin: 0; padding: 0; border: 0; }
+    .field-label { display: block; margin-bottom: 0.8rem; font-weight: 650; }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .choice.skill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 46px;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .choice.skill input {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .choice.skill:has(input:checked) { border-color: var(--accent); background: #f5f8ff; }
+    .choice.skill:has(input:focus-visible) { outline: 2px solid #dce7fb; outline-offset: 2px; }
+
+    .skill-counter {
+      margin-top: 1.25rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .skill-count { margin: 0; color: var(--muted); }
+    .skill-count strong { color: var(--ink); }
+
+    .status-msg.error {
+      margin: 0.75rem 0 0;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #f0c4c9;
+      border-radius: 6px;
+      background: #fff6f6;
+      color: var(--danger);
+    }
+
+    .btn {
+      margin-top: 0.9rem;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: #f1f3f6; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, 680px); padding-top: 40px; }
+      .panel.form-card { padding: 1rem; }
+    }
   </style>
 </head>
 <body>
@@ -75,16 +126,8 @@
   <main class="container">
     <section class="hero">
       <p class="kicker">Week 13 &middot; Monday &middot; Practice Exercise 3</p>
-      <h1>Skills Checklist with Counter</h1>
-      <p class="lead">
-        Six <strong>controlled</strong> checkboxes: each uses <code>checked={selected.includes(skill)}</code>,
-        and <code>e.target.checked</code> tells <code>toggle()</code> whether to add or remove the skill.
-        The count updates live, and picking more than 3 shows a warning and marks the extra picks.
-      </p>
-      <ul class="tree" aria-label="Component tree">
-        <li class="parent">SkillsChecklist (state: selected)</li>
-        <li>toggle(skill, checked)</li>
-      </ul>
+      <h1>Choose your skills</h1>
+      <p class="lead">Select up to three programming skills.</p>
     </section>
 
     <div id="root">
