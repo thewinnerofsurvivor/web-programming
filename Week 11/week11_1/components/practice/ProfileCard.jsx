@@ -22,8 +22,8 @@ function ProfileCard({ name, role, email, avatarUrl = DEFAULT_AVATAR }) {
 // No avatarUrl is passed, so the default placeholder is used
 ReactDOM.createRoot(document.getElementById("root")).render(
   <ProfileCard
-    name="Dr. Toshpulatov"
-    role="Professor"
-    email="muhiddin@gachon.ac.kr"
+    name="Ooi Yong Wee"
+    role="Student"
+    email="ooiyongwee@gmail.com"
   />
 );
