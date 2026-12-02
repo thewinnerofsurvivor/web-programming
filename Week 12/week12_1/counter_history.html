@@ -7,7 +7,8 @@
   <title>Counter with History | Week 12</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/site-theme.css">
   <link rel="stylesheet" href="styles/base.css">
   <style>
     .counter {
@@ -45,31 +46,6 @@
     @media (max-width: 420px) {
       .controls { grid-template-columns: repeat(2, 1fr); }
     }
-    /* ---- Theme: bold arcade counter (yellow, ink outlines, hard shadows) ---- */
-    :root {
-      color-scheme: light;
-      --bg: #ffe45c; --surface: #fffdf3; --surface-2: #ffffff;
-      --ink: #111111; --ink-2: #2b2b2b; --ink-3: #5c5646; --line: #111111;
-      --accent: #2b4bff; --accent-hover: #1834e0; --accent-ink: #1f3be0; --accent-soft: #dfe5ff; --on-accent: #ffffff;
-      --warm: #ff5c8a; --warm-soft: #ffe0ea; --on-warm: #111111;
-      --danger: #d1203d; --danger-soft: #ffe3e8;
-      --shadow: 6px 6px 0 #111111; --radius: 6px; --btn-radius: 6px;
-      --mono: "Space Mono", ui-monospace, monospace;
-      --font-body: "Space Grotesk", system-ui, sans-serif;
-      --font-display: "Space Grotesk", system-ui, sans-serif;
-    }
-    body { background-image: radial-gradient(rgba(17,17,17,.13) 1px, transparent 1.5px); background-size: 18px 18px; }
-    .kicker { display: inline-block; padding: 0.2rem 0.55rem; color: #111; background: #fff; border: 2px solid #111; }
-    h1 { text-transform: uppercase; letter-spacing: -0.02em; font-weight: 700; }
-    code { background: #fff; color: #111; border: 1px solid #111; }
-    .panel { border-width: 2px; }
-    .btn { border: 2px solid #111; box-shadow: 3px 3px 0 #111; }
-    .btn:hover:not(:disabled) { border-color: #111; }
-    .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
-    .count { font-family: var(--mono); font-weight: 700; font-size: 5rem; }
-    .history-values { font-family: var(--mono); }
-    .rules { color: var(--ink-2); }
-    .notice { border: 2px dashed #111; }
   </style>
 </head>
 <body>

@@ -1,0 +1,78 @@
+/* ==========================================================
+   Site theme: the look of index.html, shared by every
+   exercise page from Week 11 onwards.
+
+   Load it after the Google Fonts link and before the page's
+   own CSS:
+     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="../../styles/site-theme.css">
+
+   The first block of tokens is copied from index.html, so change
+   both together. The second block adds the extra tokens the
+   exercise pages use (buttons, errors, stars), picked to fit
+   the same dark teal palette.
+   ========================================================== */
+:root {
+  color-scheme: dark;
+
+  /* ---- Same values as index.html ---- */
+  --bg:          #0d1b1e;
+  --surface:     rgba(18, 37, 42, 0.82);
+  --surface-2:   #183036;
+  --ink:         #eef6f4;
+  --ink-2:       #b4c8c4;
+  --ink-3:       #7f9893;
+  --line:        #22393e;
+  --accent:      #2dd4bf;
+  --accent-ink:  #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --warm:        #fb923c;
+  --warm-soft:   rgba(251, 146, 60, 0.12);
+  --shadow:      0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg:   0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
+  --radius:      14px;
+  --mono:        "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-body:   "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-body);
+
+  /* ---- Extra tokens for the exercise pages ---- */
+  --accent-hover: #5eead4;
+  --on-accent:    #04201d;   /* text on a teal button, as .btn-primary in index.html */
+  --on-warm:      #2a1000;
+  --danger:       #f87171;
+  --danger-soft:  rgba(248, 113, 113, 0.12);
+  --star:         #fbbf24;
+  --star-empty:   #2f4a50;
+  --btn-radius:   10px;
+  --muted:        var(--ink-3);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glows and grid fixed behind the page, as in index.html */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    radial-gradient(600px 300px at 85% 10%, rgba(20, 184, 166, 0.25), transparent 70%),
+    radial-gradient(500px 260px at 10% 90%, rgba(234, 88, 12, 0.18), transparent 70%);
+}
+
+body::after {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

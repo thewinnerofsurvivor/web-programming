@@ -5,139 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A course feedback form with rating, topics and comments, validated in React.">
   <title>Course Feedback Form | Week 13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/site-theme.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/forms.css">
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #252a31;
-      --muted: #68717d;
-      --line: #d9dee5;
-      --accent: #3569c8;
-      --danger: #b42332;
-    }
+    .container { max-width: 760px; }
+    .form-card { max-width: none; }
+    /* Messages shown above the fields */
+    .form-card > .status-msg, .form-card > [aria-live] > .status-msg { margin: 0 0 1.1rem; }
 
-    * { box-sizing: border-box; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      background: #f7f8fa;
-      color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-
-    .container {
-      width: min(100% - 40px, 680px);
-      margin: 0 auto;
-      padding: 56px 0 72px;
-    }
-
-    .kicker {
-      margin: 0 0 0.6rem;
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.2; }
-
-    .lead {
-      max-width: 55ch;
-      margin: 1rem 0 0;
-      color: var(--muted);
-    }
-
-    #root { margin-top: 2rem; }
-
-    .panel.form-card {
-      padding: 1.5rem;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-    }
-
-    .field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.1rem; }
-    .field-label { font-size: 0.95rem; font-weight: 650; }
-    .req { margin-left: 0.15rem; color: var(--accent); }
-    .field-hint { color: var(--muted); font-size: 0.85rem; }
-
-    .field input, .field textarea {
-      width: 100%;
-      padding: 0.65rem 0.75rem;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #fff;
-      color: var(--ink);
-      font: inherit;
-    }
-
-    .field textarea { min-height: 8rem; resize: vertical; }
-    .field input:focus-visible, .field textarea:focus-visible { border-color: var(--accent); outline: 2px solid #dce7fb; }
-    .field [aria-invalid="true"] { border-color: var(--danger); }
-
-    .field-error { margin: 0; color: var(--danger); font-size: 0.85rem; }
-
-    .status-msg {
-      margin: 0 0 1.1rem;
-      padding: 0.75rem 0.9rem;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .status-msg.error { border: 1px solid #f0c4c9; background: #fff6f6; color: var(--danger); }
-    .status-msg.success { border: 1px solid #b9d8c2; background: #f3fbf5; color: #236239; }
-    .thank-you { margin-bottom: 1.25rem; }
-
-    .form-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
-
-    .btn {
-      padding: 0.5rem 0.8rem;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #fff;
-      color: var(--ink);
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
-    .btn.primary:hover { background: #2857a8; }
-    .btn.ghost:hover { background: #f1f3f6; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    .choice-group { margin: 0 0 1.1rem; padding: 0; border: 0; min-width: 0; }
-    .choice-group legend { padding: 0; margin-bottom: 0.4rem; }
-    .optional { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
-    .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .choice {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.45rem 0.75rem;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #fff;
-      cursor: pointer;
-    }
-    .choice:hover { background: #f6f8fb; }
-    .choice.selected { border-color: var(--accent); background: #eef3fc; }
-    .field .choice input { width: auto; margin: 0; padding: 0; accent-color: var(--accent); }
-    .choice-group[aria-invalid="true"] .choice { border-color: var(--danger); }
+    .optional { color: var(--ink-3); font-weight: 500; font-size: 0.85rem; }
     .stars { letter-spacing: 0.05em; }
-    .choice-text { font-size: 0.95rem; }
+    .choice-group[aria-invalid="true"] .choice { border-color: var(--danger); }
 
-    .count { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 600; text-align: right; }
+    .count { margin: 0; font-family: var(--mono); font-size: 0.8rem; color: var(--ink-3); text-align: right; }
     .count.near, .count.full { color: var(--danger); }
 
-    .btn:disabled, .btn.primary:disabled { opacity: 0.5; cursor: not-allowed; background: var(--accent); }
     .submit-hint { margin: 0.6rem 0 0; }
-
-    @media (max-width: 560px) {
-      .container { width: min(100% - 32px, 680px); padding-top: 40px; }
-      .panel.form-card { padding: 1rem; }
-    }
   </style>
 </head>
 <body>

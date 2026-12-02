@@ -1,4 +1,4 @@
-/* Shared form layout for the pages in this folder (colours come from each page) */
+/* Shared form layout for the pages in this folder (colours come from the site theme) */
 .form-card { max-width: 560px; margin-top: 2.5rem; }
 
 .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1.1rem; }
