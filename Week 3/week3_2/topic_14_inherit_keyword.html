@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The inherit Keyword</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        .parent { color: #0f766e; border: 2px solid currentColor; padding: 12px; }
+        .parent a { color: inherit; }
+        .reset { color: initial; }
+        .unset { color: unset; }   /* color is inherited, so unset = inherit */
+        .icon { width: 16px; height: 16px; display: inline-block; background: currentColor; }
+    </style>
+</head>
+<body>
+    <div class="parent">
+        Parent text and border use currentColor. <a href="#">This link inherits.</a>
+        <p class="reset">color: initial (black)</p>
+        <p class="unset">color: unset (inherits teal) <span class="icon"></span></p>
+    </div>
+</body>
+</html>

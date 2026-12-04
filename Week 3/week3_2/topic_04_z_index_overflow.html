@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>z-index & Overflow</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        .stack { position: relative; height: 140px; }
+        .layer { position: absolute; width: 100px; height: 100px; color: white; padding: 8px; }
+        .a { background: #0f766e; top: 0; left: 0; z-index: 1; }
+        .b { background: #14b8a6; top: 30px; left: 40px; z-index: 3; }
+        .c { background: #f97316; top: 60px; left: 80px; z-index: 2; }
+        .scroll-box { width: 220px; height: 80px; overflow: auto; border: 2px solid #0f766e; padding: 8px; }
+    </style>
+</head>
+<body>
+    <div class="stack">
+        <div class="layer a">z 1</div><div class="layer b">z 3</div><div class="layer c">z 2</div>
+    </div>
+    <div class="scroll-box">overflow: auto adds a scrollbar only when content is taller than the box. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</div>
+</body>
+</html>

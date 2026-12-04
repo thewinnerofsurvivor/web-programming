@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E5 · Fixed Navigation Bar</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: sans-serif; }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: #1e293b;
+    }
+
+    .nav-logo {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: #14b8a6; }
+
+    .content { padding-top: 70px; }
+
+    .section { height: 300px; padding: 24px; }
+    #s1 { background: #f0fdfa; }
+    #s2 { background: #ccfbf1; }
+    #s3 { background: #99f6e4; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="#" class="nav-logo">WebPro</a>
+    <div class="nav-links">
+      <a href="#s1">Home</a>
+      <a href="#s2">Topics</a>
+      <a href="#s3">Quiz</a>
+    </div>
+  </nav>
+
+  <div class="content">
+    <div class="section" id="s1"><h2>Home</h2><p>Scroll down: the nav bar stays fixed at the top.</p></div>
+    <div class="section" id="s2"><h2>Topics</h2></div>
+    <div class="section" id="s3"><h2>Quiz</h2></div>
+  </div>
+</body>
+</html>

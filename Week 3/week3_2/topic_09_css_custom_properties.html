@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Custom Properties</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        :root { --primary: #0f766e; --radius: 10px; }
+        .box { background: var(--primary); color: white; padding: 16px; border-radius: var(--radius); margin: 8px 0; }
+        .warning { --primary: #f97316; }   /* local override */
+        @media (prefers-color-scheme: dark) { :root { --primary: #5eead4; } body { background: #051a0a; color: #d4edda; } }
+    </style>
+</head>
+<body>
+    <div class="box">Uses --primary from :root</div>
+    <div class="box warning">Overrides --primary locally</div>
+</body>
+</html>

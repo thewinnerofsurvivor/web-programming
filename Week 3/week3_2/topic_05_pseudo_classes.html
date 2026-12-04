@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-classes</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        a { color: #0f766e; }
+        a:hover { color: #f97316; }
+        input:focus-visible { outline: 3px solid #14b8a6; outline-offset: 2px; }
+        button:active { transform: scale(0.95); }
+        li:first-child { font-weight: bold; }
+        li:last-child { color: #94a3b8; }
+        li:nth-child(2n) { background: #ccfbf1; }
+    </style>
+</head>
+<body>
+    <p><a href="#">Hover this link</a></p>
+    <p><input placeholder="Tab into me"> <button>Press me</button></p>
+    <ul><li>First child (bold)</li><li>Even row</li><li>Odd row</li><li>Even row</li><li>Last child (grey)</li></ul>
+</body>
+</html>

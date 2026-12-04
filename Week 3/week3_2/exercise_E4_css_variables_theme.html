@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E4 · CSS Variables Theme</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --accent: #14b8a6;
+      --bg: #f0fdfa;
+      --text: #1e293b;
+      --card-bg: #ffffff;
+      --radius: 10px;
+      --space: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #14b8a6;
+        --accent: #5eead4;
+        --bg: #051a0a;
+        --text: #d4edda;
+        --card-bg: #0b2e1a;
+      }
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: sans-serif;
+      padding: var(--space);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover { background: var(--accent); }
+
+    .card {
+      background: var(--card-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: var(--space);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <button class="btn">Click Me</button>
+  <div class="card">A themed card using CSS variables</div>
+</body>
+</html>

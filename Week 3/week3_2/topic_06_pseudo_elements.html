@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-elements ::before / ::after</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        .note::before { content: "💡 "; }
+        .price::after { content: " KRW"; color: #64748b; font-size: 0.8em; }
+        .underline { position: relative; display: inline-block; }
+        .underline::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 3px; background: #14b8a6; }
+    </style>
+</head>
+<body>
+    <p class="note">A tip prefixed by ::before</p>
+    <p class="price">15,000</p>
+    <h2 class="underline">Decorative underline from ::after</h2>
+</body>
+</html>

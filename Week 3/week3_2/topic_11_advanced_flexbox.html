@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Flexbox</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+        .item { flex: 1; min-width: 140px; padding: 16px; background: #14b8a6; color: white; border-radius: 8px; }
+        .first { order: -1; background: #0f766e; }
+        .self { align-self: stretch; background: #f97316; }
+        .col { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="row" style="height:120px">
+        <div class="item">A</div><div class="item self">B (align-self)</div><div class="item first">C (order: -1)</div>
+    </div>
+    <div class="col"><div class="item">column 1</div><div class="item">column 2</div></div>
+</body>
+</html>

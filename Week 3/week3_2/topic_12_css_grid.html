@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .cols div { background: #14b8a6; color: white; padding: 16px; border-radius: 8px; }
+        .wide { grid-column: span 2; }
+        .layout { display: grid; gap: 8px; margin-top: 20px; grid-template-columns: 160px 1fr;
+                  grid-template-areas: "header header" "sidebar main" "footer footer"; }
+        .layout > * { padding: 16px; background: #ccfbf1; }
+        header { grid-area: header; } aside { grid-area: sidebar; } main { grid-area: main; } footer { grid-area: footer; }
+    </style>
+</head>
+<body>
+    <div class="cols"><div class="wide">span 2</div><div>1fr</div><div>1fr</div><div>1fr</div><div>1fr</div></div>
+    <div class="layout"><header>Header</header><aside>Sidebar</aside><main>Main</main><footer>Footer</footer></div>
+</body>
+</html>

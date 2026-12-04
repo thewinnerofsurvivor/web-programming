@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@keyframes Animations</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        .slide { animation: slideIn 0.8s ease-out 0.2s 1 normal forwards; opacity: 0; }
+        .dot { width: 40px; height: 40px; border-radius: 50%; background: #14b8a6; animation: pulse 1.2s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+    <h2 class="slide">I slide in once (fill-mode: forwards)</h2>
+    <div class="dot"></div>
+</body>
+</html>

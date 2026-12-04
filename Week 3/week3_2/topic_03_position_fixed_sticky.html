@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Position: Fixed & Sticky</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        body { margin: 0; padding: 0; }
+        .fixed { position: fixed; bottom: 16px; right: 16px; z-index: 100; background: #0f766e; color: white; padding: 10px 16px; border-radius: 8px; }
+        h2 { position: sticky; top: 0; background: #ccfbf1; margin: 0; padding: 12px 24px; }
+        p { height: 400px; padding: 0 24px; }
+    </style>
+</head>
+<body>
+    <div class="fixed">Fixed to viewport</div>
+    <h2>Section A (sticky)</h2><p>Scroll down...</p>
+    <h2>Section B (sticky)</h2><p>Each heading sticks inside the flow until the next one pushes it.</p>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Queries</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        .panel { padding: 20px; background: #ccfbf1; }
+        .panel::after { content: "Mobile (< 640px)"; }
+        @media (min-width: 640px) { .panel { background: #99f6e4; } .panel::after { content: "Tablet (≥ 640px)"; } }
+        @media (min-width: 1024px) { .panel { background: #5eead4; } .panel::after { content: "Desktop (≥ 1024px)"; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+        @media print { .panel { background: none; border: 1px solid black; } }
+    </style>
+</head>
+<body>
+    <p>Resize the window (mobile-first, min-width):</p>
+    <div class="panel"></div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transitions</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdfa; color: #1e293b; }
+        .btn { background: #0f766e; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer;
+               transition: background-color 0.3s ease, transform 0.3s ease; }
+        .btn:hover { background: #14b8a6; transform: scale(1.08); }
+    </style>
+</head>
+<body>
+    <button class="btn">Hover me</button>
+    <p>The transition is on the base state, so it animates in and out.</p>
+</body>
+</html>
